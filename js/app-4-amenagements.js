@@ -7112,6 +7112,32 @@ function mob88Lang(){const sel=$('#lang');if(!sel)return;[...sel.options].forEac
 {const _ap88=mob88Apply;mob88Apply=function(){_ap88();try{mob88Lang();setTimeout(mob88Fold,60)}catch(e){}}}
 mob88Apply();
 
+/* ================= v89 : téléphone, une seule ligne d'en-tête, tout se replie et se déplie, mise en valeur de l'essentiel ================= */
+{const _ap89=mob88Apply;mob88Apply=function(){_ap89();try{mob89Apply()}catch(e){}}}
+function mob89Apply(){const on=mob88On(),ml=$('#menuList'),acc=$('#acc55'),lang=document.querySelector('.hdr .langsel');
+  if(on){mob88Move(lang,ml,'afterbegin');mob88Move(acc,ml,'afterbegin')}else{mob88Back(acc);mob88Back(lang)}
+  const mb=$('#menuBtn');if(mb){if(!mb.dataset.t89)mb.dataset.t89=mb.textContent;mb.innerHTML=on?`<span aria-hidden="true">☰</span> ${esc(tr80(mb.dataset.t89))}`:esc(tr80(mb.dataset.t89))}
+  if(on)setTimeout(mob89Fold,80)}
+/* blocs de résultats repliables comme les sections */
+const MO89=new MutationObserver(()=>{try{if(mob88On())mob89Fold()}catch(e){}});
+const MOB89W={sk44w:'.sk44h h3',recap40w:'.r42h h3'},MOB89DONE=new Set();
+function mob89Fold(){if(!mob88On())return;
+  for(const [id,h] of Object.entries(MOB89W)){const w=document.getElementById(id);if(!w)continue;if(!w.dataset.mo89){w.dataset.mo89='1';try{MO89.observe(w,{childList:true,subtree:true})}catch(e){}}const hh=w.querySelector(h);if(!hh)continue;
+    if(!hh.querySelector('.m89b')){hh.insertAdjacentHTML('beforeend','<button type="button" class="m89b" aria-expanded="true" aria-label="'+esc(tr80('Masquer ou afficher'))+'">▾</button>');}
+    if(w.offsetHeight&&!MOB89DONE.has(id)){MOB89DONE.add(id);if(id==='sk44w')m89Set(w,true)}}}
+function m89Set(w,c){w.classList.toggle('m89c',c);const b=w.querySelector('.m89b');if(b){b.setAttribute('aria-expanded',String(!c));b.textContent=c?'▸':'▾'}}
+document.addEventListener('click',e=>{if(!document.body.classList.contains('mob88'))return;const t=e.target;
+  const mb=t.closest&&t.closest('.m89b');if(mb){const w=mb.closest('.sk44w,.recap40w');if(w)m89Set(w,!w.classList.contains('m89c'));return}
+  if(t.closest('button,a,input,select,textarea,label,summary'))return;
+  const sh=t.closest('section.band > .in > .shead, section.band > .shead');if(sh){const b=sh.querySelector('.foldb');if(b){b.click();return}}
+  const h4=t.closest('section.band .card > h4');if(h4){const b=h4.querySelector('.foldb');if(b){b.click();return}}
+  for(const [id,h] of Object.entries(MOB89W)){const hh=t.closest('#'+id+' '+h);if(hh){const w=document.getElementById(id);m89Set(w,!w.classList.contains('m89c'));return}}});
+/* la langue est dans le menu : noms complets */
+mob88Lang=function(){const sel=$('#lang');if(!sel)return;[...sel.options].forEach(o=>{if(o.dataset.full)o.textContent=o.dataset.full})};
+/* les blocs de résultats sont redessinés : remettre leur bouton */
+try{MOB88.mq.addEventListener('change',()=>{try{mob89Apply();mob88Lang()}catch(e){}})}catch(e){}
+mob89Apply();
+
 /* ---------- Démarrage ---------- */
 if(window.__noMap){
   $('#map').innerHTML='<div class="nomap"><p><b>La carte n’a pas pu se charger.</b></p><p>Ce fichier doit être ouvert dans un navigateur (Chrome, Edge, Firefox ou Safari sur ordinateur) avec une connexion internet. Un aperçu de fichier, une application de messagerie ou le mode hors ligne bloquent la carte et les données en ligne.</p><p>Vous pouvez quand même saisir des coordonnées au-dessus de la carte.</p></div>';
