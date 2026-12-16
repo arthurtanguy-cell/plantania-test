@@ -7272,6 +7272,141 @@ try{if(typeof TREEW==='object'){delete TREEW['Amelanchier lamarckii'];TREEW['Ame
 /* jeunes enfants : baies ou plantes toxiques parmi les ajouts */
 try{if(typeof TOXG==='object')['Rhamnus','Frangula','Caltha'].forEach(g=>{if(!TOXG.includes(g))TOXG.push(g)})}catch(e){}
 
+/* ================= v91 : France, Pays-Bas, Luxembourg — mêmes informations que pour la Belgique (clôtures, piscine, relief, abattage, haies, eau de pluie, aides, TVA) ================= */
+function cc91(){try{const c=ctry74();return c==='fr'||c==='nl'||c==='lu'?c:''}catch(e){return ''}}
+const CTRY91={fr:'France',nl:'Pays-Bas',lu:'Luxembourg'};
+const Q91=s=>'https://www.google.com/search?q='+encodeURIComponent(s);
+/* ---- clôtures ---- */
+{const _fl91=fenceLaw;fenceLaw=function(f){const c=cc91();if(!c)return _fl91.apply(this,arguments);const out=[];let st='ok';const h=f.h,M=FM[f.model]||{};
+  if(c==='fr'){st='mid';out.push('France : une clôture est en principe dispensée de formalité, sauf dans un site patrimonial remarquable, aux abords d’un monument historique, dans un site inscrit ou classé, dans un secteur protégé par le PLU, ou si la commune a décidé de soumettre les clôtures à déclaration préalable (code de l’urbanisme, art. R. 421-12). Beaucoup de communes l’ont fait : demandez au service urbanisme.');
+    if(['beton','gabion'].includes(f.model)&&h>=2){st='ko';out.push('Un mur de clôture de 2 m ou plus demande une déclaration préalable.')}
+    out.push('Le règlement du PLU fixe souvent la hauteur maximale (souvent 1,50 à 2 m) et l’aspect des clôtures sur rue.')}
+  else if(c==='nl'){if(h<=1)out.push('Pays-Bas : une clôture (erfafscheiding) de 1 m maximum est sans permis partout.');
+    else if(h<=2&&f.pos!=='avant')out.push('Pays-Bas : jusqu’à 2 m, sans permis dans le jardin arrière (achtererfgebied), derrière la façade avant, selon les règles du plan de la commune (omgevingsplan).');
+    else{st='ko';out.push(h>2?'Pays-Bas : plus de 2 m de haut : permis (omgevingsvergunning) nécessaire.':'Pays-Bas : plus de 1 m à l’avant de la maison : permis (omgevingsvergunning) en général nécessaire.')}
+    out.push('Vérifiez la commune avec la « vergunningcheck » de l’Omgevingsloket : elle peut imposer d’autres règles.')}
+  else{st='mid';out.push('Luxembourg : la hauteur, les matériaux et l’emplacement des clôtures sont fixés par le plan d’aménagement général (PAG), les plans d’aménagement particuliers (PAP) et le règlement sur les bâtisses de la commune. Une autorisation communale peut être nécessaire : demandez au service technique.');
+    if(h>2)out.push('Au-delà de 2 m, une autorisation est très probablement nécessaire.');
+    out.push('En zone verte, toute construction, clôture comprise, peut demander une autorisation du ministre de l’Environnement.')}
+  if(f.limit==='mitoyenne')out.push('Clôture mitoyenne (sur la limite) : accord écrit du voisin recommandé ; frais de pose et d’entretien partagés.');else out.push('Clôture privative : placez-la entièrement sur votre terrain, quelques centimètres en retrait de la limite.');
+  return{st,out}}}
+{const _ll91=lawLinks;lawLinks=function(){const c=cc91(),cm=PLACE.commune||'';if(!c)return _ll91.apply(this,arguments);
+  if(c==='fr')return[['Service-public : construire une clôture','https://www.service-public.gouv.fr/particuliers/vosdroits/F3131'],['Géoportail de l’urbanisme (PLU de la commune)','https://www.geoportail-urbanisme.gouv.fr/'],[`Délibération clôtures · ${cm}`,Q91(`déclaration préalable clôture délibération ${cm}`)]];
+  if(c==='nl')return[['Omgevingsloket : vergunningcheck','https://omgevingswet.overheid.nl/'],['IPLO : erfafscheiding','https://iplo.nl/thema/bouw/bouwen-vergunning-melding/erfafscheiding/'],[`Omgevingsplan · ${cm}`,'https://omgevingswet.overheid.nl/regels-op-de-kaart']];
+  return[['Guichet.lu : autorisation de construire',Q91('guichet.lu autorisation de construire')],[`Règlement sur les bâtisses · ${cm}`,Q91(`règlement sur les bâtisses clôture ${cm}`)]]}}
+{const _rf91=renderFences;renderFences=function(){const r=_rf91.apply(this,arguments);try{const c=cc91(),box=$('#fenceBox');if(c&&box){const p=[...box.querySelectorAll('.card p.small')].find(x=>/Région :/.test(x.textContent));if(p)p.textContent=c==='fr'?'Pays : France (code de l’urbanisme et PLU de la commune). La commune peut imposer une déclaration préalable et des règles de hauteur et d’aspect : vérifiez-les avant de commander.':c==='nl'?'Pays : Pays-Bas (Besluit bouwwerken leefomgeving et omgevingsplan de la commune). Vérifiez la commune avant de commander.':'Pays : Luxembourg (PAG, PAP et règlement sur les bâtisses de la commune). Vérifiez la commune avant de commander.'}}catch(e){}return r}}
+/* ---- piscine ---- */
+{const _pr91=poolRules;poolRules=function(a,X){const c=cc91();if(!c)return _pr91.apply(this,arguments);const rows=[],ck=(ok,t)=>rows.push([ok===null?'?':ok?'✓':'✗',t]);
+  if(c==='fr'){ck(X.A<=100,`Bassin de 100 m² au plus (ici ${nf(X.A)} m²) : au-delà, permis de construire`);ck(X.A<=10?true:null,X.A<=10?`Bassin de 10 m² au plus : pas de formalité hors secteur protégé (ici ${nf(X.A)} m²)`:`Entre 10 et 100 m² : déclaration préalable en mairie (ici ${nf(X.A)} m²)`);
+    ck(null,'Un abri de plus de 1,80 m de haut demande un permis de construire');ck(null,'Dispositif de sécurité obligatoire pour une piscine enterrée ou semi-enterrée : barrière, alarme, couverture ou abri aux normes (jusqu’à 45 000 € d’amende sinon)');ck(null,'Taxe d’aménagement due sur la surface du bassin ; règles d’implantation du PLU (distance aux limites)')}
+  else if(c==='nl'){ck(null,'Dans le jardin arrière (achtererfgebied) : en général sans permis');ck(null,'Surface et hauteur limitées par certaines communes (par exemple 50 m² au plus et 0,5 m au-dessus du sol à Amstelveen) : vérifiez l’omgevingsplan');ck(null,'Dans le jardin avant ou sur le côté visible : permis en général nécessaire')}
+  else{ck(null,'Autorisation de construire de la commune selon le PAG et le règlement sur les bâtisses');ck(null,'En zone verte : autorisation du ministre de l’Environnement en plus');ck(null,'Évacuation des eaux de vidange et de lavage selon les règles communales')}
+  const ko=rows.some(r=>r[0]==='✗');
+  return{rows,reg:c,summary:ko?'Permis de construire nécessaire':c==='fr'?(X.A<=10?'Pas de formalité d’urbanisme hors secteur protégé (dispositif de sécurité obligatoire)':'Déclaration préalable en mairie (dispositif de sécurité obligatoire)'):c==='nl'?'En général sans permis dans le jardin arrière : à confirmer dans l’omgevingsplan':'Autorisation communale à demander'}}}
+{const _ac91=amenCard;amenCard=function(a,I){let h=_ac91.apply(this,arguments);try{const c=cc91();if(c&&typeof h==='string'){h=h.replace(/Permis : conditions de dispense \((?:Bruxelles|Flandre|Wallonie, CoDT)\)/,`Permis et règles (${CTRY91[c]})`).replace('Conditions régionales relevées en 2026.','Règles nationales relevées en 2026.')}}catch(e){}return h}}
+/* ---- relief ---- */
+{const _mc91=modCheck66;modCheck66=function(m){const o=_mc91.apply(this,arguments),c=cc91();if(!c||!o||!o.msg)return o;
+  o.msg=o.msg.filter(x=>!/^(Wallonie|Flandre|Modification importante du relief)/.test(x));const a=Math.abs(m.dz),V=o.vol||{tot:0};
+  if(c==='fr'){if(a>2){o.msg.push('France : plus de 2 m de remblai ou de déblai sur 100 m² ou plus : déclaration préalable (code de l’urbanisme, art. R. 421-23) ; le PLU peut être plus strict.');if(o.lvl==='ok')o.lvl='warn'}else o.msg.push('France : pas de formalité d’urbanisme en dessous de 2 m, sauf règles du PLU ou secteur protégé.')}
+  else if(c==='nl'){o.msg.push('Pays-Bas : rehausser ou creuser le terrain (ophogen, afgraven) peut demander un permis selon l’omgevingsplan de la commune : faites la vergunningcheck.');if(a>0.5&&o.lvl==='ok')o.lvl='warn'}
+  else{o.msg.push('Luxembourg : modification du relief selon le PAG et le règlement sur les bâtisses (autorisation communale) ; en zone verte, autorisation du ministre de l’Environnement.');if(a>0.5&&o.lvl==='ok')o.lvl='warn'}
+  return o}}
+/* ---- démolition, abattage, haies ---- */
+{const _di91=demoInfo;demoInfo=function(d){const I=_di91.apply(this,arguments),c=cc91();if(!c||!I)return I;const be=/^(Wallonie|Flandre|Bruxelles)/;
+  I.tips=I.tips.filter(x=>!be.test(x));I.warn=I.warn.filter(x=>!be.test(x));const t=d.type;
+  if(t==='arbre'){if(c==='fr'){I.tips.push('France : en général pas d’autorisation dans un jardin, sauf espace boisé classé, élément de paysage protégé par le PLU ou abords d’un monument historique (déclaration préalable). Vérifiez le PLU.');I.tips.push('Période : évitez de mi-mars à mi-août ; détruire un nid occupé d’oiseau protégé est interdit (code de l’environnement).')}
+    else if(c==='nl'){I.warn.push('Pays-Bas : beaucoup de communes exigent un permis d’abattage (omgevingsvergunning vellen) dès une certaine grosseur de tronc, souvent 15 à 20 cm de diamètre à 1,30 m : faites la vergunningcheck de l’Omgevingsloket.');I.tips.push('Période : pas d’abattage pendant la nidification, en général du 15 mars au 15 juillet.')}
+    else{I.warn.push('Luxembourg : un arbre solitaire, un alignement ou un verger peut être un biotope protégé (loi du 18 juillet 2018, art. 17) : l’abattre demande une autorisation du ministre de l’Environnement. Renseignez-vous auprès de l’Administration de la nature et des forêts.');I.tips.push('Période : évitez la nidification (mars à septembre).')}}
+  if(t==='haie'){if(c==='fr')I.tips.push('France : depuis le 1er octobre 2026, détruire une haie demande une déclaration unique préalable (code de l’environnement, art. L. 412-22), sauf pour les haies qui forment la clôture d’un jardin attenant à une habitation. Les dates d’interdiction de taille sont fixées par département.');
+    else if(c==='nl')I.tips.push('Pays-Bas : une haie peut être protégée par l’omgevingsplan ou la règle d’abattage de la commune ; évitez la période de nidification (15 mars – 15 juillet).');
+    else I.warn.push('Luxembourg : une haie vive est un biotope protégé (loi du 18 juillet 2018, art. 17) : la réduire ou l’arracher demande une autorisation du ministre de l’Environnement ; taille interdite du 1er mars au 1er octobre, sauf haies d’agrément des maisons.')}
+  if(t==='abri'){I.tips.push(c==='fr'?'France : démolir un abri est libre en général ; un permis de démolir peut être exigé en secteur protégé ou si la commune l’a décidé.':c==='nl'?'Pays-Bas : démolir un abri de jardin se fait en général sans permis ; une déclaration (sloopmelding) est demandée si l’abri contient de l’amiante ou au-delà de 10 m³ de déchets.':'Luxembourg : renseignez-vous auprès de la commune (autorisation de démolir).')}
+  return I}}
+/* ---- eau de pluie ---- */
+const WATER91={fr:['France : l’eau de pluie peut servir au jardin sans formalité. Pour un usage dans la maison (toilettes, lavage des sols), le réseau doit être séparé de l’eau potable et le raccordement déclaré en mairie. Certaines communes et agences de l’eau aident à l’achat d’une cuve.','https://www.service-public.gouv.fr/particuliers/vosdroits/F31481'],
+ nl:['Pays-Bas : de nombreuses communes et waterschappen subventionnent la déconnexion des eaux de pluie (afkoppelen), les tonneaux et citernes, les toitures végétales et le dé-pavage des jardins. Le montant dépend de la commune.','https://www.operatiesteenbreek.nl/'],
+ lu:['Luxembourg : l’État aide l’installation d’une citerne raccordée à la maison : 25 % de l’investissement, 1 000 € au plus. Conditions : toiture raccordée de 40 m² au moins, réservoir de 3 000 L au moins avec filtre, alimentation d’au moins un WC, réseau séparé de l’eau potable, réception par la Chambre des métiers. Certaines communes ajoutent une aide.','https://guichet.public.lu/fr/citoyens/logement/aides/recuperation-aux-de-pluie/systeme-collecte-eau-pluie.html']};
+{const _rw91=renderWater;renderWater=function(){const r=_rw91.apply(this,arguments);try{const c=cc91(),box=$('#waterBox');if(c&&box){const li=[...box.querySelectorAll('li')].find(x=>/Une citerne est souvent imposée/.test(x.textContent));const W=WATER91[c];
+    if(li)li.innerHTML=`${esc(W[0])} <a href="${esc(W[1])}" target="_blank" rel="noopener">En savoir plus ↗</a>`;else box.insertAdjacentHTML('beforeend',`<p class="note">${esc(W[0])} <a href="${esc(W[1])}" target="_blank" rel="noopener">En savoir plus ↗</a></p>`)}}catch(e){}return r}}
+/* ---- aides ---- */
+{const _su91=subsidies;subsidies=function(){const c=cc91();if(!c)return _su91.apply(this,arguments);const out=[],hed=S.hedges.map(h=>({len:lenLL(h.pts),rows:h.rows||2})),orchN=(()=>{try{return S.orchards.length||S.orch.touched?orchPlan().trees.length:0}catch(e){return 0}})(),fr=S.fruits.length,cm=PLACE.commune||'';
+  if(c==='fr'){out.push({reg:'France',t:'Crédit d’impôt pour les petits travaux de jardinage',amt:'50 % des dépenses, dans la limite de 5 000 € par an et par foyer (2 500 € de crédit au plus)',ok:true,cond:['Entretien courant confié à une entreprise ou une association agréée « services à la personne », ou à un jardinier salarié (Cesu) : tonte, taille des haies, débroussaillage, désherbage.','Les travaux de création (plantation d’un massif, terrasse, piscine) faits par une entreprise du paysage n’y ouvrent pas droit.','Avance immédiate possible : vous ne payez que la moitié au moment de la prestation.'],url:'https://www.service-public.gouv.fr/particuliers/vosdroits/F12'});
+    if(hed.length||orchN||fr)out.push({reg:'France',t:'Aides locales à la plantation de haies et d’arbres',amt:'Selon la commune, l’intercommunalité, le département ou le parc naturel régional',ok:true,cond:['Plants gratuits ou à prix réduit, conseils, parfois une aide à la plantation : dispositifs locaux qui changent d’une année à l’autre.','Choisissez des essences locales (label « Végétal local » si possible).'],url:Q91('aide plantation haie particulier '+cm)})}
+  if(c==='nl'){out.push({reg:'Nederland',t:'Gemeentelijke subsidies voor een groene tuin',amt:'Bedragen verschillen per gemeente en waterschap',ok:true,cond:['Bijvoorbeeld : regenwater afkoppelen, regenton of regenwaterbuffer, groen dak, tegels eruit en groen erin (Operatie Steenbreek).','Vaak eerst aanvragen, dan uitvoeren ; het budget is per jaar beperkt.'],url:Q91('subsidie groene tuin afkoppelen '+cm)});
+    if(hed.length||orchN||fr)out.push({reg:'Nederland',t:'Inheemse hagen en hoogstambomen',amt:'Soms gratis plantgoed of korting via gemeente, provincie of landschapsbeheerorganisatie',ok:true,cond:['Bijvoorbeeld acties met gratis bomen of haagplanten, of korting op inheems plantgoed ; voorwaarden verschillen per regio.'],url:Q91('gratis haagplanten inheems '+cm)})}
+  if(c==='lu'){if(hed.length){const tot=hed.reduce((a,h)=>a+h.len,0),n=Math.round(hed.reduce((a,h)=>a+h.len*h.rows/0.5,0));out.push({reg:'Luxembourg',t:'Aide pour l’amélioration de l’environnement naturel : haies',amt:`≈ ${nf(n*2)} € (≈ ${nf(n)} plants pour ${nf(tot,1)} m, en comptant un plant tous les 50 cm par rang ; 2 € par plant, + 2 € pour des plants certifiés d’origine luxembourgeoise)`,ok:true,cond:['Demande à introduire avant les travaux auprès de l’Administration de la nature et des forêts ; versement après contrôle.','Espèces indigènes de la liste du règlement grand-ducal du 30 septembre 2019 ; demande d’au moins 250 € en général.'],url:'https://guichet.public.lu/fr/entreprises/financement-aides/aides-environnement/aide-amelioration-environnement.html'})}
+    if(orchN||fr){const n=orchN+fr;out.push({reg:'Luxembourg',t:'Aide pour l’amélioration de l’environnement naturel : arbres',amt:`≈ ${nf(n*40)} € (${n} arbre${n>1?'s':''} × 40 €, fruitiers hautes-tiges et essences de la liste)`,ok:true,cond:['Demande avant les travaux ; protections des arbres aidées en plus si nécessaire (35 à 60 € par arbre).','Renseignez-vous aussi auprès des syndicats intercommunaux pour la nature (SICONA, SIAS) : conseils et plantations de vergers.'],url:'https://guichet.public.lu/fr/entreprises/financement-aides/aides-environnement/aide-amelioration-environnement.html'})}
+    out.push({reg:'Luxembourg',t:'Aide pour la collecte des eaux de pluie',amt:'25 % de l’investissement, 1 000 € au plus',ok:true,cond:['Toiture raccordée de 40 m² au moins, réservoir étanche de 3 000 L au moins avec filtre, au moins un WC alimenté, réseau séparé de l’eau potable.','Réception de l’installation par la Chambre des métiers, puis demande à l’Administration de la gestion de l’eau. Certaines communes ajoutent une aide.'],url:'https://guichet.public.lu/fr/citoyens/logement/aides/recuperation-aux-de-pluie/systeme-collecte-eau-pluie.html'})}
+  if(S.ponds.length)out.push({reg:CTRY91[c],t:'Mare naturelle',amt:'Pas d’aide nationale générale pour les particuliers à ce jour',ok:false,cond:['Renseignez-vous auprès de la commune, du parc naturel ou des associations de protection de la nature : certains soutiennent la création de mares.'],url:Q91((c==='nl'?'subsidie poel aanleggen ':'aide création mare ')+cm)});
+  return out}}
+try{AID74.fr='Aides en France : crédit d’impôt pour l’entretien du jardin et aides locales (commune, département, parc naturel). Les aides belges ne s’appliquent pas.';AID74.nl='Aides aux Pays-Bas : surtout communales (gemeente) et des waterschappen. Les aides belges ne s’appliquent pas.';AID74.lu='Aides au Luxembourg : État (environnement naturel, eau de pluie), communes et syndicats pour la nature. Les aides belges ne s’appliquent pas.'}catch(e){}
+/* ---- règles de base : compléments ---- */
+try{RULES74.fr.L.push(['Haies','Depuis le 1er octobre 2026, détruire une haie demande une déclaration unique préalable (code de l’environnement, art. L. 412-22), sauf les haies qui forment la clôture d’un jardin attenant à une habitation.','https://www.vie-publique.fr/questions-reponses/304462-destruction-des-haies-un-nouveau-regime-unique'],['Sécurité de la piscine','Piscine enterrée ou semi-enterrée : barrière, alarme, couverture ou abri aux normes obligatoire.','https://www.service-public.gouv.fr/particuliers/actualites/A16519'],['Eau de pluie','Usage au jardin libre ; usage dans la maison avec réseau séparé, à déclarer en mairie.','https://www.service-public.gouv.fr/particuliers/vosdroits/F31481']);
+  RULES74.nl.L.push(['Période de nidification','Pas d’abattage ni de taille importante pendant la nidification, en général du 15 mars au 15 juillet ; nids occupés protégés par la loi.','https://omgevingswet.overheid.nl/']);
+  RULES74.lu.L.push(['Taille des haies','Taille des haies vives et des broussailles interdite du 1er mars au 1er octobre, sauf haies d’agrément des maisons et des parcs (loi du 18 juillet 2018, art. 17).','https://environnement.public.lu/'],['Eau de pluie','Aide de l’État : 25 % de l’investissement, 1 000 € au plus, pour une citerne raccordée à la maison.','https://guichet.public.lu/fr/citoyens/logement/aides/recuperation-aux-de-pluie/systeme-collecte-eau-pluie.html'])}catch(e){}
+/* ---- texte d’introduction du pays et TVA ---- */
+const VAT91={fr:'TVA en France : 20 % sur les travaux, 10 % sur les plantes vivantes. L’entretien courant confié à un prestataire agréé ouvre droit à un crédit d’impôt de 50 %.',nl:'Btw aux Pays-Bas : 21 % sur les travaux, 9 % sur les plantes (21 % à partir du 1er janvier 2028).',lu:'TVA au Luxembourg : 17 % sur les travaux, 8 % sur les plantes.'};
+{const _rc91=renderCtry74;renderCtry74=function(){const r=_rc91.apply(this,arguments);try{const c=cc91(),box=$('#ctry74');if(c&&box){const p=box.querySelector('p.small');if(p&&/a d’abord été conçu/.test(p.textContent))p.textContent=`Le site utilise ici les données publiques ${c==='fr'?'françaises':c==='nl'?'néerlandaises':'luxembourgeoises'} et les règles du pays : clôtures, piscine, relief, abattage, haies, eau de pluie et aides. Les prix restent des fourchettes relevées en Belgique. ${VAT91[c]}`}}catch(e){}return r}}
+function budNote91(){const c=cc91();if(!c)return'';return `<p class="warn bud91">Prix : fourchettes relevées en Belgique, TVA belge comprise. ${esc(VAT91[c])} Demandez des devis locaux pour un budget précis.</p>`}
+{const _rb91=typeof renderBudget==='function'?renderBudget:null;if(_rb91){renderBudget=function(){const r=_rb91.apply(this,arguments);try{const b=$('#budget .in')||$('#budget');if(b){b.querySelectorAll('.bud91').forEach(x=>x.remove());const h=budNote91();if(h){const sh=b.querySelector('.shead');(sh||b.firstElementChild).insertAdjacentHTML(sh?'afterend':'beforebegin',h)}}}catch(e){}return r}}}
+try{const i=HOW90.faq.findIndex(q=>q[0]==='Quelles régions sont couvertes ?');if(i>=0)HOW90.faq[i][1]='Plantania couvre la Belgique, la France, les Pays-Bas et le Luxembourg : cadastre, relief, sol, climat, règles et aides de chaque pays. Les prix restent des fourchettes relevées en Belgique, à confirmer par des devis locaux.'}catch(e){}
+
+/* v91 : bouton d'avis 🙂 toujours visible en bas à gauche + captures d'écran annotables jointes à l'avis */
+(function(){
+const fo=$('#fbOpen'),form=$('#fbForm'),panel=$('#fbPanel');if(!fo||!form||!panel)return;
+const T=s=>{try{return tr80(s)}catch(e){return s}};
+const SMILE='<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.2"/><circle cx="9" cy="10" r=".6" fill="currentColor"/><circle cx="15" cy="10" r=".6" fill="currentColor"/><path d="M8.2 14.2c1 1.5 2.3 2.2 3.8 2.2s2.8-.7 3.8-2.2"/></svg>';
+fo.hidden=false;fo.classList.add('fb91');fo.innerHTML=SMILE+'<span class="fb91l">'+esc(T('Votre avis'))+'</span>';
+fo.setAttribute('aria-label',T('Donner mon avis ou signaler un problème'));fo.title=T('Donner mon avis ou signaler un problème');
+const sm=panel.querySelector('.aihead small');if(sm)sm.textContent=T('Un bug, une idée ? Joignez une capture d’écran.');
+const canCap=!!(navigator.mediaDevices&&navigator.mediaDevices.getDisplayMedia)&&!/iPhone|iPad|Android/i.test(navigator.userAgent);
+const SH91={imgs:[],max:3};window.SH91=SH91;
+const fs=document.createElement('fieldset');fs.className='sh91';
+fs.innerHTML=`<legend>${esc(T('Capture d’écran (facultatif)'))}</legend><div class="chips">${canCap?`<button type="button" id="sh91Cap">${esc(T('Capturer l’écran'))}</button>`:''}<button type="button" id="sh91Add">${esc(T('Joindre une image'))}</button></div><input type="file" id="sh91File" accept="image/*" multiple hidden><div id="sh91List" class="sh91list"></div><p class="note" id="sh91Hint">${esc(T(canCap?'Après la capture, dessinez sur l’image pour entourer le problème.':'Faites une capture avec votre appareil, puis « Joindre une image ». Vous pourrez entourer le problème.'))}</p>`;
+const ctxL=$('#fbCtx')&&$('#fbCtx').closest('label');(ctxL||form.querySelector('.chips')).before(fs);
+const hint=$('#sh91Hint');
+function addCanvas(img){
+  if(SH91.imgs.length>=SH91.max){hint.textContent=T('3 images au maximum.');return}
+  const k=Math.min(1,1600/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);
+  const g=c.getContext('2d');g.drawImage(img,0,0,c.width,c.height);
+  const it={c};SH91.imgs.push(it);
+  const w=document.createElement('div');w.className='sh91it';w.append(c);
+  const rm=document.createElement('button');rm.type='button';rm.className='sh91rm';rm.textContent='×';rm.setAttribute('aria-label',T('Retirer cette image'));
+  rm.onclick=()=>{SH91.imgs=SH91.imgs.filter(x=>x!==it);w.remove()};w.append(rm);
+  let dr=false,lp=null;const pos=e=>{const r=c.getBoundingClientRect();return[(e.clientX-r.left)*c.width/r.width,(e.clientY-r.top)*c.height/r.height]};
+  c.addEventListener('pointerdown',e=>{dr=true;lp=pos(e);try{c.setPointerCapture(e.pointerId)}catch(_){}e.preventDefault()});
+  c.addEventListener('pointermove',e=>{if(!dr)return;const p=pos(e);g.strokeStyle='#E5322D';g.lineWidth=Math.max(4,c.width/220);g.lineCap='round';g.beginPath();g.moveTo(lp[0],lp[1]);g.lineTo(p[0],p[1]);g.stroke();lp=p;e.preventDefault()});
+  ['pointerup','pointercancel','pointerleave'].forEach(t=>c.addEventListener(t,()=>{dr=false}));
+  $('#sh91List').append(w);hint.textContent=T('Dessinez sur l’image pour entourer le problème.');
+}
+SH91.add=addCanvas;
+$('#sh91Add').onclick=()=>$('#sh91File').click();
+$('#sh91File').onchange=e=>{[...e.target.files].slice(0,SH91.max).forEach(f=>{if(!/^image\//.test(f.type))return;const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{addCanvas(im);URL.revokeObjectURL(u)};im.src=u});e.target.value=''};
+const cb=$('#sh91Cap');if(cb)cb.onclick=async()=>{
+  panel.hidden=true;fo.style.visibility='hidden';let st;
+  try{st=await navigator.mediaDevices.getDisplayMedia({video:{displaySurface:'browser'},audio:false,preferCurrentTab:true,selfBrowserSurface:'include'});
+    const v=document.createElement('video');v.muted=true;v.playsInline=true;v.srcObject=st;await v.play();await new Promise(r=>setTimeout(r,400));
+    const c=document.createElement('canvas');c.width=v.videoWidth;c.height=v.videoHeight;c.getContext('2d').drawImage(v,0,0);addCanvas(c);
+  }catch(e){hint.textContent=T('Capture annulée. Vous pouvez aussi joindre une image.')}
+  finally{if(st)st.getTracks().forEach(t=>t.stop());panel.hidden=false;fo.style.visibility=''}
+};
+function shots(){let tot=0;return SH91.imgs.map((it,i)=>{let q=.82,d=it.c.toDataURL('image/jpeg',q);while(d.length>1.9e6&&q>.4){q-=.15;d=it.c.toDataURL('image/jpeg',q)}tot+=d.length;return tot<5.6e6?{name:`capture-${i+1}.jpg`,data:d}:null}).filter(Boolean)}
+SH91.shots=shots;
+document.addEventListener('submit',async e=>{if(e.target!==form)return;e.preventDefault();e.stopImmediatePropagation();
+  const msg=$('#fbMsg'),t=fbText(),imgs=shots(),btn=form.querySelector('button[type=submit]');
+  if(typeof FEEDBACK==='object'&&FEEDBACK.endpoint){if(btn)btn.disabled=true;msg.textContent=T('Envoi en cours…');
+    try{const r=await fetch(FEEDBACK.endpoint,{method:'POST',headers:{'content-type':'application/json',accept:'application/json'},body:JSON.stringify({note:fbNote,plu:$('#fbGood').value,probleme:$('#fbBad').value,idees:$('#fbIdea').value,email:$('#fbMail').value,message:t,images:imgs})});
+      if(btn)btn.disabled=false;
+      if(r.ok){msg.textContent=T('Merci ! Votre avis a bien été envoyé.')+(imgs.length?' ('+imgs.length+' '+T('capture(s) jointe(s)')+')':'');form.reset();fbNote=0;document.querySelectorAll('#fbStars button').forEach(x=>x.setAttribute('aria-pressed','false'));SH91.imgs=[];$('#sh91List').innerHTML='';return}
+      if(r.status===429){msg.textContent=T('Trop d’envois depuis cette connexion : réessayez dans une heure.');return}
+    }catch(err){if(btn)btn.disabled=false}}
+  if(typeof FEEDBACK==='object'&&FEEDBACK.email){location.href=`mailto:${FEEDBACK.email}?subject=${encodeURIComponent('Avis sur Plantania')}&body=${encodeURIComponent(t.slice(0,1800))}`;
+    msg.textContent=T('Votre messagerie s’ouvre avec votre avis : il ne reste qu’à l’envoyer. Merci !')+(imgs.length?' '+T('Ajoutez-y vos captures en pièce jointe.'):'');return}
+  msg.textContent=T('Envoi impossible pour le moment : utilisez « Copier » et envoyez-nous le texte.');
+},true);
+const mp=$('#mProb');if(mp)mp.addEventListener('click',()=>setTimeout(()=>{const b=$('#fbBad');if(b)b.focus()},60));
+})();
+
 /* ---------- Démarrage ---------- */
 if(window.__noMap){
   $('#map').innerHTML='<div class="nomap"><p><b>La carte n’a pas pu se charger.</b></p><p>Ce fichier doit être ouvert dans un navigateur (Chrome, Edge, Firefox ou Safari sur ordinateur) avec une connexion internet. Un aperçu de fichier, une application de messagerie ou le mode hors ligne bloquent la carte et les données en ligne.</p><p>Vous pouvez quand même saisir des coordonnées au-dessus de la carte.</p></div>';
