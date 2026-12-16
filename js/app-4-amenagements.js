@@ -7138,6 +7138,140 @@ mob88Lang=function(){const sel=$('#lang');if(!sel)return;[...sel.options].forEac
 try{MOB88.mq.addEventListener('change',()=>{try{mob89Apply();mob88Lang()}catch(e){}})}catch(e){}
 mob89Apply();
 
+/* ================= v90 : dictionnaire de traduction chargé seulement si la langue n'est pas le français ================= */
+function trLoaded90(){return !!document.getElementById('trdict')}
+let TRP90=null;
+function trLoad90(){if(trLoaded90())return Promise.resolve();if(TRP90)return TRP90;
+  TRP90=new Promise((res,rej)=>{const ref=document.querySelector('script[src*="coeur.js"]');const q=ref?(ref.getAttribute('src').match(/\?v=[^"']*/)||[''])[0]:'';
+    const s=document.createElement('script');s.src='js/traductions.js'+q;
+    s.onload=()=>{try{const el=document.getElementById('trdict');if(el)trAdd(el.textContent.split('\n').map(l=>l.split('\t')).filter(r=>r.length>=3));if(window.__trReset)__trReset()}catch(e){}res()};
+    s.onerror=()=>{TRP90=null;rej(new Error('traductions'))};document.head.appendChild(s)});return TRP90}
+{const _sl90=setLang;setLang=function(l){if(l&&l!=='fr'&&!trLoaded90()){const a=arguments,self=this;try{document.body.classList.add('trload90')}catch(e){}
+    trLoad90().then(()=>{document.body.classList.remove('trload90');_sl90.apply(self,a)}).catch(()=>{document.body.classList.remove('trload90');_sl90.apply(self,a)});return}
+  return _sl90.apply(this,arguments)}}
+
+/* ================= v90 : téléphone, « Mes envies » une question à la fois ================= */
+const ONE90={k:null};
+function one90List(){const b=$('#enviesBox');return b?[...b.children].filter(c=>c.classList.contains('envq')&&!c.hidden):[]}
+function one90Key(c){return c?(c.dataset.q||[...c.classList].find(x=>x.startsWith('q-'))||''):''}
+function one90Idx(L){if(ONE90.k==='end')return L.length;const k=ONE90.k?L.findIndex(c=>one90Key(c)===ONE90.k):-1;return k>=0?k:0}
+function one90Render(scroll){const box=$('#enviesBox');if(!box)return;const on=mob88On();box.classList.toggle('one90',on);let nav=$('#nav90');
+  if(!on){if(nav)nav.remove();box.querySelectorAll('.cur90').forEach(c=>c.classList.remove('cur90'));box.classList.remove('end90');return}
+  const L=one90List(),n=L.length;if(!n)return;let i=one90Idx(L);if(i>n)i=n;ONE90.k=i>=n?'end':one90Key(L[i]);
+  L.forEach((c,j)=>c.classList.toggle('cur90',j===i));box.classList.toggle('end90',i>=n);
+  if(!nav||nav.previousElementSibling!==box){if(nav)nav.remove();box.insertAdjacentHTML('afterend',`<div id="nav90" class="nav90"><button type="button" data-n90="-1">← ${esc(tr80('Précédente'))}</button><span aria-live="polite"></span><button type="button" class="pri" data-n90="1">${esc(tr80('Suivante'))} →</button></div>`);nav=$('#nav90')}
+  nav.querySelector('span').textContent=i>=n?tr80('Résumé'):`${i+1} / ${n}`;
+  nav.querySelector('[data-n90="-1"]').disabled=i===0;nav.querySelector('[data-n90="1"]').hidden=i>=n;
+  if(scroll){const top=Math.max(0,box.getBoundingClientRect().top+scrollY-150);setTimeout(()=>scrollTo({top,behavior:'smooth'}),30)}}
+function one90Go(d){const L=one90List(),n=L.length;let i=one90Idx(L)+d;i=Math.max(0,Math.min(n,i));ONE90.k=i>=n?'end':one90Key(L[i]);one90Render(true)}
+document.addEventListener('click',e=>{const t=e.target;if(!t.closest)return;const b=t.closest('[data-n90]');if(b){one90Go(+b.dataset.n90);return}
+  if(!document.body.classList.contains('mob88'))return;
+  if(t.closest('#enviesBox [data-envnq],#enviesBox [data-envnq42],#enviesBox [data-envskip]')){setTimeout(()=>one90Go(1),260);return}
+  const a=t.closest('#enviesBox [data-eq]');if(a){const card=a.closest('.envq');if(card&&!card.querySelector('.envnq')&&one90Key(card)!=='want')setTimeout(()=>{if(ONE90.k===one90Key(card))one90Go(1)},300);else setTimeout(()=>one90Render(false),200)}});
+{const _re90=renderEnvies;renderEnvies=function(){const r=_re90.apply(this,arguments);try{one90Render(false)}catch(e){}return r}}
+{const _ap90=mob88Apply;mob88Apply=function(){_ap90();try{one90Render(false)}catch(e){}}}
+try{MOB88.mq.addEventListener('change',()=>{try{one90Render(false)}catch(e){}})}catch(e){}
+one90Render(false);
+
+/* ================= v90 : « Comment ça marche ? » et questions fréquentes ================= */
+const HOW90={steps:[['Mes envies','Vous choisissez ce que vous voulez : massif fleuri, potager, haie, mare, terrasse… et l’ambiance souhaitée.'],['Mon terrain','Vous placez votre jardin sur la carte et dessinez ce qui existe. Le site lit le climat, le sol et le relief, et calcule le soleil et les ombres.'],['Mes résultats','Plantania choisit les plantes adaptées, compose les massifs, dessine le plan et prévoit l’entretien.'],['Mon projet en main','Budget estimé, primes possibles, professionnels près de chez vous, et rapport PDF, Word ou Excel.']],
+ faq:[['Est-ce gratuit ?','Oui. Concevoir un projet, voir les résultats et télécharger le rapport est gratuit. Les fonctions d’intelligence artificielle (assistant, idées sur photo) demandent un compte gratuit et restent dans une limite d’utilisation mensuelle.'],
+  ['Faut-il créer un compte ?','Non. Votre projet est enregistré automatiquement dans votre navigateur. Un compte gratuit permet en plus d’utiliser l’intelligence artificielle et de sauvegarder vos projets en ligne pour les retrouver sur un autre appareil.'],
+  ['D’où viennent les données ?','De sources publiques : normales climatiques d’Open-Meteo, cartes des sols de Wallonie et de Flandre, plan cadastral du SPF Finances, relief mesuré par LiDAR, observations naturalistes d’iNaturalist. Les fiches des plantes viennent de la base de Plantania.'],
+  ['Les résultats sont-ils fiables ?','Ce sont des estimations faites à partir de données à grande échelle. Vérifiez sur place le sol, l’ombre et les distances, et faites confirmer les prix et les primes par les professionnels et les administrations concernées.'],
+  ['Que deviennent mes données et mes photos ?','Vos projets restent dans votre navigateur. Si vous créez un compte, il est hébergé dans l’Union européenne. Une photo n’est envoyée à un service extérieur (Pl@ntNet, Anthropic ou OpenAI) qu’avec votre accord, et Plantania ne la conserve pas.'],
+  ['Quelles régions sont couvertes ?','Plantania est conçu pour la Belgique : Wallonie, Flandre et Bruxelles. Une partie des données est aussi disponible au Luxembourg, aux Pays-Bas et en France.'],
+  ['Puis-je l’utiliser sur téléphone ?','Oui, dans une version simplifiée. Le dessin du plan, les tableaux et les rapports sont plus confortables sur ordinateur.'],
+  ['Je suis professionnel : qu’est-ce qui change ?','Choisissez « Professionnel » dans le menu : les conseils et le matériel proposés sont adaptés à un usage professionnel. Pour vos clients, le rapport peut recevoir une page de garde à leur nom, et le plan s’exporte en DXF pour les logiciels de dessin.'],
+  ['Comment obtenir mon plan et mon rapport ?','À l’étape « Mon projet en main », section Exporter : rapport PDF ou Word, liste de plantation Excel et rappels d’entretien pour votre agenda.']]};
+function how90Html(){return `<h3 id="how90T">${esc(tr80('Comment ça marche ?'))}</h3><p class="how90i">${esc(tr80('Plantania conçoit un projet de jardin adapté à votre terrain, en quatre étapes.'))}</p>
+  <ol class="how90s">${HOW90.steps.map(([t,d],i)=>`<li><span class="how90n">${i+1}</span><div><b>${esc(tr80(t))}</b><p>${esc(tr80(d))}</p></div></li>`).join('')}</ol>
+  <div class="chips how90b"><button type="button" class="pri cta" data-how90go="1">${esc(tr80('Commencer mon projet'))}</button><button type="button" data-how90demo="1">${esc(tr80('Voir un projet exemple'))}</button><button type="button" data-how90pdf="1">${esc(tr80('Exemple de rapport PDF'))}</button></div>
+  <p class="small how90m">${esc(tr80('Le rapport d’exemple est créé à partir du projet exemple ; vos propres projets restent dans « Mes projets ».'))}</p>
+  <h4>${esc(tr80('Questions fréquentes'))}</h4>
+  <div class="how90f">${HOW90.faq.map(([q,a])=>`<details><summary>${esc(tr80(q))}</summary><p>${esc(tr80(a))}</p></details>`).join('')}</div>
+  <div class="chips"><button type="button" data-how90x="1">${esc(tr80('Fermer'))}</button></div>`}
+function how90Open(){let d=$('#how90Dlg');if(!d){document.body.insertAdjacentHTML('beforeend','<dialog class="dlg how90" id="how90Dlg" aria-labelledby="how90T"></dialog>');d=$('#how90Dlg');
+    d.addEventListener('click',e=>{if(e.target===d||e.target.closest('[data-how90x]'))d.close()})}
+  d.innerHTML=how90Html();try{$('#menuList').hidden=true;$('#menuBtn').setAttribute('aria-expanded','false')}catch(e){}if(d.showModal)d.showModal();else d.setAttribute('open','')}
+function how90First(){const b=[...document.querySelectorAll('#steps button[data-step]')].find(x=>x.offsetParent!==null);return b?+b.dataset.step:1}
+document.addEventListener('click',async e=>{const t=e.target;if(!t.closest)return;
+  if(t.closest('[data-how90]')||t.id==='mHow90'){e.preventDefault();how90Open();return}
+  const d=$('#how90Dlg');
+  if(t.closest('[data-how90go]')){if(d)d.close();try{if(WZ.on)wizGo(how90First());const h=$('#hero36');if(h&&!h.hidden){const si=$('#stepIntro');if(si)scrollTo({top:si.getBoundingClientRect().top+scrollY-90,behavior:'smooth'})}}catch(err){}return}
+  if(t.closest('[data-how90demo]')){if(d)d.close();try{await demo43()}catch(err){}return}
+  if(t.closest('[data-how90pdf]')){if(d)d.close();try{await demo43();setTimeout(()=>{try{exportPdf()}catch(err){toast(tr80('Exemple de rapport PDF')+' : '+err.message)}},2500)}catch(err){}return}});
+{const ml=$('#menuList');if(ml&&!$('#mHow90')){const w=$('#mWelcome');(w||ml.firstElementChild).insertAdjacentHTML(w?'afterend':'beforebegin',`<button type="button" id="mHow90">${esc(tr80('Comment ça marche ?'))}</button>`)}}
+{const _hh90=hero37Html;hero37Html=function(){const h=_hh90.apply(this,arguments);return h.replace(/(<button type="button" data-demo43="1">[\s\S]*?<\/button>)/,`$1<button type="button" data-how90="1">${esc(tr80('Comment ça marche ?'))}</button>`)}}
+{const h=$('#hero36');if(h){h.remove();try{hero37()}catch(e){}}}
+{const f=document.querySelector('footer.foot > .in');if(f&&!f.querySelector('[data-how90]'))f.insertAdjacentHTML('beforeend',`<p class="how90l"><button type="button" class="lnk90" data-how90="1">${esc(tr80('Comment ça marche ?'))}</button> · <button type="button" class="lnk90" data-how90="1">${esc(tr80('Questions fréquentes'))}</button> · <a href="conseils/">${esc(tr80('Conseils de jardinage'))}</a></p>`)}
+/* v90 : les avis du bouton « Donner mon avis » partent par le relais (e-mail à Plantania) ; à défaut, la messagerie s'ouvre */
+try{if(typeof FEEDBACK==='object'){if(!FEEDBACK.email)FEEDBACK.email='contact@plantania.be';const px=(typeof RELAIS_CLAUDE_DU_SITE==='string'&&RELAIS_CLAUDE_DU_SITE)||(typeof AST==='object'&&AST.proxy)||'';if(!FEEDBACK.endpoint&&/^https:\/\//.test(px))FEEDBACK.endpoint=px.replace(/\/+$/,'')+'/avis'}}catch(e){}
+
+/* ================= v90 : 50 plantes de plus (grimpantes, arbres, arbustes, vivaces) — indigènes ou exotiques non invasives ================= */
+const ADD90=[
+/* grimpantes */
+P("Clématite des haies","Clematis vitalba","arbuste",-29,"sm","df","sla",[6.5,8.5],10,[7,8,9],0,"blanc","vert","erige","nat eco",{climb:1,note:"Indigène et très vigoureuse : pour une grande clôture, un vieux mur ou une haie champêtre. Ses graines plumeuses décorent l’hiver et nourrissent les oiseaux.",tasks:[[2,'Rabattre si elle déborde (clématite du groupe 3)']]}),
+P("Chèvrefeuille des jardins","Lonicera caprifolium","arbuste",-23,"sm","f","sla",[6,8],5,[5,6],0,"blanc jaune rose","vert","erige","ang ros nat",{climb:1,note:"Européen, très parfumé le soir en mai-juin ; baies rouges pour les oiseaux. À préférer au chèvrefeuille du Japon, invasif.",tasks:[[3,'Éclaircir le vieux bois, palisser les jeunes tiges']]}),
+P("Clématite 'Jackmanii'","Clematis × jackmanii","arbuste",-29,"sm","f","sla",[6,8],3,[6,7,8,9],0,"violet","vert","erige","ang ros",{climb:1,note:"Grandes fleurs violettes tout l’été. Pied à l’ombre, tête au soleil.",tasks:[[2,'Rabattre toutes les tiges à 30 cm (clématite du groupe 3)']]}),
+P("Clématite 'Nelly Moser'","Clematis 'Nelly Moser'","arbuste",-29,"smo","f","sla",[6,8],3,[5,6,9],0,"rose","vert","erige","ang ros",{climb:1,note:"Grandes fleurs rose pâle rayées, qui gardent mieux leurs couleurs à mi-ombre ; seconde floraison en septembre.",tasks:[[2,'Taille légère : bois mort et extrémités au-dessus d’une paire de bourgeons (groupe 2)']]}),
+P("Clématite tangoute","Clematis tangutica","arbuste",-29,"s","df","sla",[6,8],4,[7,8,9,10],0,"jaune","vert","erige","ang nat med",{climb:1,note:"Clochettes jaunes de juillet à octobre, puis plumets argentés.",tasks:[[2,'Rabattre à 30–50 cm (clématite du groupe 3)']]}),
+P("Schizophragma","Schizophragma hydrangeoides","arbuste",-23,"mo","f","la",[5.5,7.5],6,[7],0,"blanc","vert","erige","jap ang",{climb:1,note:"Proche de l’hortensia grimpant, il s’accroche seul au mur : pour une façade nord ou est. Lent au départ.",tasks:[[3,'Raccourcir les tiges qui dépassent du support']]}),
+P("Vigne ornementale 'Purpurea'","Vitis vinifera 'Purpurea'","arbuste",-18,"s","df","sla",[6,8],6,[6],0,"vert","pourpre automne","erige","ang med",{climb:1,note:"Feuillage pourpre qui s’embrase en automne ; petits raisins pour les oiseaux. Sur pergola ou treillage solide.",tasks:[[2,'Raccourcir les rameaux de l’année à 2 ou 3 yeux']]}),
+/* arbres */
+P("Tilleul à grandes feuilles","Tilia platyphyllos","arbre",-35,"sm","f","la",[5.5,8],25,[6],0,"jaune","vert","arrondi","nat ang",{note:"Indigène ; floraison de juin très visitée par les abeilles. Grand arbre : au moins 8 m des constructions."}),
+P("Poirier sauvage","Pyrus pyraster","arbre",-29,"s","df","sla",[6,8.5],12,[4],0,"blanc","vert automne","erige","nat eco",{note:"Indigène devenu rare ; fleurs pour les pollinisateurs et petites poires pour la faune."}),
+P("Saule marsault","Salix caprea","arbre",-40,"sm","fh","sla",[5,8],8,[3,4],0,"jaune","vert","arrondi","nat eco",{note:"Indigène : ses chatons de mars sont parmi les premières sources de pollen pour les abeilles."}),
+P("Tremble","Populus tremula","arbre",-40,"s","df","sla",[5,8],15,[3],0,"vert","vert automne","erige","nat eco",{note:"Indigène, feuillage qui frémit au moindre vent ; drageonne fortement : pour un grand terrain."}),
+P("Néflier","Mespilus germanica","arbre",-23,"sm","df","sla",[6,8],4,[5,6],0,"blanc","automne","etale","nat viv fr",{note:"Petit arbre fruitier ancien, grandes fleurs blanches ; fruits à consommer blets en novembre."}),
+P("Bouleau pubescent","Betula pubescens","arbre",-40,"sm","fh","sl",[4,7],15,[4],0,"vert","vert automne","erige","nat",{note:"Indigène des sols humides et acides ; ombre légère."}),
+P("Pommier à fleurs 'Red Sentinel'","Malus 'Red Sentinel'","arbre",-29,"sm","f","sla",[5.5,7.5],5,[4,5],0,"blanc","vert","arrondi","ang nat jap",{note:"Petits fruits rouges qui restent tout l’hiver pour les oiseaux."}),
+P("Cornouiller des pagodes panaché","Cornus controversa 'Variegata'","arbre",-23,"sm","f","la",[5.5,7.5],6,[6],0,"blanc","panache","etale","jap ang",{note:"Branches étagées en plateaux et feuillage bordé de crème : un arbre de structure pour un petit jardin."}),
+P("Érable à peau de serpent","Acer davidii","arbre",-23,"sm","f","la",[5.5,7],8,[5],0,"vert","automne","arrondi","jap ang",{note:"Écorce rayée vert et blanc, belles couleurs d’automne."}),
+P("Cerisier de Sainte-Lucie","Prunus mahaleb","arbre",-29,"s","d","sl",[7,8.5],6,[4,5],0,"blanc","vert","arrondi","nat eco med",{note:"Indigène des sols calcaires secs ; fleurs parfumées et petits fruits noirs pour les oiseaux."}),
+P("Magnolia de Kobé","Magnolia kobus","arbre",-29,"sm","f","la",[5,7],8,[4],0,"blanc","vert","arrondi","jap ang",{note:"Fleurs blanches en avril, avant les feuilles ; plus rustique que la plupart des magnolias."}),
+/* arbustes */
+P("Nerprun purgatif","Rhamnus cathartica","arbuste",-35,"sm","df","sla",[6.5,8.5],4,[5,6],0,"vert","vert","arrondi","nat eco",{note:"Indigène ; plante-hôte du papillon citron, baies pour les oiseaux (toxiques pour l’homme)."}),
+P("Bourdaine","Frangula alnus","arbuste",-35,"smo","fh","sl",[4.5,7],4,[5,6,7],0,"vert","automne","erige","nat eco",{note:"Indigène des sols frais à humides et acides ; plante-hôte du citron, fleurs mellifères."}),
+P("Camérisier à balais","Lonicera xylosteum","arbuste",-35,"smo","df","sla",[6.5,8.5],2.5,[5,6],0,"blanc jaune","vert","arrondi","nat eco",{note:"Chèvrefeuille arbustif indigène, pour une haie champêtre à mi-ombre."}),
+P("Sureau à grappes","Sambucus racemosa","arbuste",-35,"smo","f","sl",[4.5,7],3,[4,5],0,"blanc","vert","arrondi","nat eco",{note:"Indigène ; baies rouges très précoces pour les oiseaux (toxiques crues pour l’homme)."}),
+P("Groseillier à maquereau","Ribes uva-crispa","arbuste",-35,"smo","f","sla",[6,8],1.2,[4],0,"vert","vert","arrondi","viv nat",{note:"Indigène ; fruits en juillet, épineux."}),
+P("Rosier pimprenelle","Rosa spinosissima","arbuste",-35,"s","d","sl",[6,8.5],1,[5,6],0,"blanc","automne","etale","nat eco tal",{note:"Petit rosier indigène des sols secs ; drageonnant, il fixe les talus. Fruits noirs en automne."}),
+P("Genévrier commun","Juniperus communis","arbuste",-40,"s","d","sl",[4.5,8.5],3,[],0,"","gris","colonne","nat med gra",{pers:1,note:"Conifère indigène devenu rare ; très rustique, pour un sol pauvre et ensoleillé."}),
+P("Viorne de Burkwood","Viburnum × burkwoodii","arbuste",-23,"sm","f","sla",[6,8],2.5,[4,5],0,"blanc rose","vert","arrondi","ang jap",{semi:1,note:"Boules de fleurs très parfumées en avril ; semi-persistante."}),
+P("Viorne de Chine 'Mariesii'","Viburnum plicatum 'Mariesii'","arbuste",-29,"sm","f","la",[5.5,7.5],2.5,[5,6],0,"blanc","automne","etale","jap ang",{note:"Branches étagées couvertes de fleurs blanches en mai ; belles couleurs d’automne."}),
+P("Kolkwitzia","Kolkwitzia amabilis","arbuste",-29,"s","df","sla",[6,8],3,[5,6],0,"rose","vert","fontaine","ang",{note:"Port retombant couvert de petites fleurs roses en mai-juin."}),
+P("Fothergilla","Fothergilla major","arbuste",-29,"sm","f","sl",[4.5,6.5],2,[4,5],0,"blanc","automne","arrondi","jap ang",{note:"Fleurs en goupillon parfumées et couleurs d’automne flamboyantes ; sol acide."}),
+P("Hortensia 'Bluebird'","Hydrangea serrata 'Bluebird'","arbuste",-23,"mo","f","la",[5,6.5],1.2,[7,8,9],0,"bleu rose","vert","arrondi","jap ang",{note:"Hortensia compact à fleurs plates, plus rustique que l’hortensia commun ; bleu en sol acide."}),
+P("Callicarpa","Callicarpa bodinieri 'Profusion'","arbuste",-23,"sm","f","sla",[6,7.5],2,[7,8],0,"rose","automne","erige","ang jap",{note:"Baies violettes spectaculaires en automne et en hiver."}),
+P("Corylopsis","Corylopsis pauciflora","arbuste",-23,"mo","f","sl",[5,7],1.5,[3,4],0,"jaune","vert","arrondi","jap ang",{note:"Clochettes jaune pâle parfumées en mars, avant les feuilles ; sol frais plutôt acide."}),
+P("Exochorda 'The Bride'","Exochorda × macrantha 'The Bride'","arbuste",-29,"s","df","sla",[6,8],1.5,[4,5],0,"blanc","vert","fontaine","ang",{note:"Couvert de grandes fleurs blanches en avril-mai, port retombant."}),
+/* vivaces */
+P("Centaurée jacée","Centaurea jacea","vivace",-35,"s","df","sla",[6,8],0.6,[6,7,8,9],7,"rose violet","vert","erige","nat eco",{note:"Indigène des prairies ; très visitée par les papillons et les abeilles."}),
+P("Campanule à feuilles de pêcher","Campanula persicifolia","vivace",-35,"sm","df","sla",[6,8],0.8,[6,7],7,"bleu blanc","vert","erige","nat ang fr",{note:"Indigène ; clochettes élégantes, se ressème doucement."}),
+P("Campanule agglomérée","Campanula glomerata","vivace",-35,"s","df","sl",[6.5,8.5],0.5,[6,7],7,"violet","vert","erige","nat eco",{note:"Indigène des pelouses calcaires ; fleurs groupées en boules violettes."}),
+P("Lotier corniculé","Lotus corniculatus","vivace",-35,"s","d","sla",[6,8.5],0.2,[5,6,7,8],9,"jaune","vert","couvre","nat eco tal",{note:"Indigène ; plante-hôte de l’azuré commun, couvre-sol pour talus secs."}),
+P("Mauve musquée","Malva moschata","vivace",-29,"s","df","sla",[6,8],0.6,[6,7,8,9],5,"rose blanc","vert","touffe","nat eco ang",{note:"Indigène ; longue floraison légère, appréciée des pollinisateurs."}),
+P("Géranium des bois","Geranium sylvaticum","vivace",-35,"smo","f","la",[5.5,7.5],0.5,[5,6],7,"violet","vert","touffe","nat ang",{note:"Indigène des sous-bois clairs et des prairies fraîches."}),
+P("Iris des marais","Iris pseudacorus","vivace",-35,"sm","h","la",[5.5,8],1,[5,6],4,"jaune","vert","erige","nat eco",{note:"Indigène des berges et des sols détrempés : pour le bord de la mare."}),
+P("Populage des marais","Caltha palustris","vivace",-35,"sm","h","la",[5.5,8],0.3,[3,4,5],7,"jaune","vert","touffe","nat eco",{note:"Indigène des sols gorgés d’eau ; fleurs jaune vif au printemps, au bord de la mare."}),
+P("Menthe aquatique","Mentha aquatica","vivace",-35,"sm","h","la",[5.5,8],0.5,[7,8,9],5,"rose violet","vert","couvre","nat eco",{note:"Indigène du bord des mares ; très mellifère, s’étale dans les sols humides."}),
+P("Primevère élevée","Primula elatior","vivace",-35,"mo","f","la",[5.5,8],0.25,[3,4],9,"jaune","vert","touffe","nat ang",{note:"Indigène des sous-bois frais ; fleurs jaune pâle au printemps."}),
+P("Scabieuse colombaire","Scabiosa columbaria","vivace",-29,"s","d","sl",[6.5,8.5],0.5,[6,7,8,9],7,"bleu violet","vert","touffe","nat eco med",{note:"Indigène des pelouses calcaires ; longue floraison très visitée par les papillons."}),
+P("Aster d’Amellus 'King George'","Aster amellus 'King George'","vivace",-29,"s","df","sl",[6.5,8.5],0.6,[8,9,10],5,"violet","vert","touffe","ang nat fr",{note:"Aster européen qui ne s’échappe pas des jardins, à préférer aux asters américains ; fleurs en fin d’été."}),
+P("Géranium 'Johnson's Blue'","Geranium 'Johnson's Blue'","vivace",-29,"sm","f","sla",[6,8],0.45,[6,7],6,"bleu","vert","touffe","ang fr nat",{note:"Grandes fleurs bleu lavande en juin-juillet ; rabattre après la floraison pour une seconde vague."}),
+P("Hosta 'June'","Hosta 'June'","vivace",-35,"mo","f","la",[5.5,7.5],0.4,[7],5,"violet","panache","touffe","jap ang",{note:"Feuillage panaché bleu et crème, lumineux à l’ombre."}),
+P("Astilbe naine","Astilbe chinensis var. pumila","vivace",-35,"mo","fh","la",[5,7],0.3,[8,9],9,"rose violet","vert","couvre","jap ang",{note:"Petite astilbe couvre-sol, plus tolérante à la sécheresse que les autres."}),
+P("Pigamon à feuilles d’ancolie","Thalictrum aquilegifolium","vivace",-35,"sm","f","la",[6,8],0.9,[5,6],5,"rose violet","gris","erige","ang nat jap",{note:"Nuages de fleurs plumeuses en mai-juin au-dessus d’un feuillage bleuté."}),
+P("Sauge glutineuse","Salvia glutinosa","vivace",-29,"mo","df","sla",[6,8],0.9,[7,8,9],5,"jaune","vert","touffe","nat ang",{note:"Sauge des sous-bois à fleurs jaunes, pour un coin à mi-ombre."})];
+ADD90.forEach(p=>{if(!PL.some(x=>x.l===p.l))PL.push(p)});
+/* amélanchier d'Amérique (Amelanchier lamarckii) : sur la liste de surveillance des espèces invasives en Belgique → remplacé par l'amélanchier indigène */
+{const i=PL.findIndex(x=>x.l==='Amelanchier lamarckii');const rep=P("Amélanchier à feuilles ovales","Amelanchier ovalis","arbuste",-29,"s","df","sl",[6.5,8.5],3,[4,5],0,"blanc","automne","arrondi","ang nat jap nw",{note:"Amélanchier indigène des rochers calcaires : fleurs blanches en avril, petits fruits appréciés des oiseaux. Remplace l’amélanchier d’Amérique, qui s’échappe des jardins."});
+  if(i>=0)PL.splice(i,1,rep);else if(!PL.some(x=>x.l==='Amelanchier ovalis'))PL.push(rep)}
+try{if(typeof TREEW==='object'){delete TREEW['Amelanchier lamarckii'];TREEW['Amelanchier ovalis']=3}}catch(e){}
+/* jeunes enfants : baies ou plantes toxiques parmi les ajouts */
+try{if(typeof TOXG==='object')['Rhamnus','Frangula','Caltha'].forEach(g=>{if(!TOXG.includes(g))TOXG.push(g)})}catch(e){}
+
 /* ---------- Démarrage ---------- */
 if(window.__noMap){
   $('#map').innerHTML='<div class="nomap"><p><b>La carte n’a pas pu se charger.</b></p><p>Ce fichier doit être ouvert dans un navigateur (Chrome, Edge, Firefox ou Safari sur ordinateur) avec une connexion internet. Un aperçu de fichier, une application de messagerie ou le mode hors ligne bloquent la carte et les données en ligne.</p><p>Vous pouvez quand même saisir des coordonnées au-dessus de la carte.</p></div>';
