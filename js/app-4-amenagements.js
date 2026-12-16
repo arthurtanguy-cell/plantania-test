@@ -7076,6 +7076,42 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
   UI.theme=document.documentElement.dataset.theme==='dark'?'light':'dark';applyUI();try{if(S.lastCompo)drawElev(S.lastCompo,S.lastLayout)}catch(err){}},true);
 applyUI();
 
+/* ================= v88 : version téléphone (l'essentiel seulement) et conseil d'utiliser un ordinateur ================= */
+const MOB88={mq:matchMedia('(max-width:760px)'),full:false,home:new Map()};
+try{MOB88.full=localStorage.getItem('plantania:mob88')==='full'}catch(e){}
+function mob88On(){return MOB88.mq.matches&&!MOB88.full}
+function mob88Move(el,target,where){if(!el||!target||el.parentNode===target)return;if(!MOB88.home.has(el))MOB88.home.set(el,{p:el.parentNode,n:el.nextSibling});target.insertAdjacentElement(where,el)}
+function mob88Back(el){const h=MOB88.home.get(el);if(!el||!h)return;h.p.insertBefore(el,h.n&&h.n.parentNode===h.p?h.n:null);MOB88.home.delete(el)}
+function mob88Note(){let n=$('#mob88n');let seen=false;try{seen=sessionStorage.getItem('plantania:mob88n')==='1'}catch(e){}
+  if(!MOB88.mq.matches||seen){if(n)n.remove();return}
+  if(n)return;const at=$('#steps')||document.querySelector('.hdr');if(!at)return;
+  at.insertAdjacentHTML('afterend',`<div id="mob88n" class="mob88n" role="note"><span class="mob88i" aria-hidden="true">💻</span><p><b>${tr80('Plantania est plus confortable sur ordinateur.')}</b> ${tr80('Sur téléphone, seul l’essentiel est affiché : le dessin du plan, les tableaux et les rapports sont plus simples sur un grand écran.')}</p><button type="button" data-mob88x aria-label="${tr80('Fermer')}">×</button></div>`)}
+function mob88Apply(){const on=mob88On();document.body.classList.toggle('mob88',on);
+  const aud=$('#audSw'),ml=$('#menuList'),srch=$('#search'),cin=$('#carte > .in');
+  if(on){mob88Move(srch,cin,'afterbegin');mob88Move(aud,ml,'afterbegin')}else{mob88Back(srch);mob88Back(aud)}
+  let b=$('#mMob88');
+  if(MOB88.mq.matches&&ml){if(!b){ml.insertAdjacentHTML('afterbegin','<button type="button" id="mMob88"></button>');b=$('#mMob88');
+      b.addEventListener('click',()=>{MOB88.full=!MOB88.full;try{localStorage.setItem('plantania:mob88',MOB88.full?'full':'')}catch(e){}mob88Apply();try{closeMenu()}catch(e){}})}
+    b.textContent=tr80(MOB88.full?'Version simplifiée pour téléphone':'Version complète (comme sur ordinateur)')}
+  else if(b)b.remove();
+  const f=document.querySelector('footer.foot');if(f)f.classList.toggle('fold88',on);
+  mob88Note()}
+document.addEventListener('click',e=>{const x=e.target.closest&&e.target.closest('[data-mob88x]');if(x){try{sessionStorage.setItem('plantania:mob88n','1')}catch(err){}const n=$('#mob88n');if(n)n.remove();return}
+  const fb=e.target.closest&&e.target.closest('footer.fold88 > .in > b');if(fb){fb.closest('footer').classList.toggle('open88')}});
+try{MOB88.mq.addEventListener('change',mob88Apply)}catch(e){try{MOB88.mq.addListener(mob88Apply)}catch(e2){}}
+{const _wa88=wizApply;wizApply=function(){const r=_wa88.apply(this,arguments);try{mob88Apply()}catch(e){}return r}}
+{const _sl88=setLang;setLang=function(){const r=_sl88.apply(this,arguments);try{const n=$('#mob88n');if(n)n.remove();const b=$('#mMob88');if(b)b.remove();mob88Apply()}catch(e){}return r}}
+/* sur téléphone : sections secondaires repliées (sans mémoriser), liste des éléments de la carte repliée, langues abrégées */
+const MOB88OPEN=new Set(['envies','carte','massif','budget','export','projet','wzEmpty']),MOB88DONE=new Set();
+function mob88Fold(){if(!mob88On())return;document.querySelectorAll('section.band').forEach(sec=>{if(!sec.id||MOB88OPEN.has(sec.id)||MOB88DONE.has(sec.id)||sec.offsetHeight===0)return;const b=sec.querySelector('.shead .foldb');if(!b)return;MOB88DONE.add(sec.id);if(!sec.classList.contains('folded'))try{setFold(b,true,sec,'sec|'+sec.id,1)}catch(e){}});
+  mob88Items()}
+function mob88Items(){const ip=$('#itemsPanel');if(ip&&mob88On()&&!ip.dataset.user88&&ip.open)ip.open=false}
+document.addEventListener('click',e=>{const s=e.target.closest&&e.target.closest('#itemsPanel > summary');if(s)s.parentElement.dataset.user88='1'},true);
+{const _ic88=itemsChanged;itemsChanged=function(){const r=_ic88.apply(this,arguments);try{mob88Items()}catch(e){}return r}}
+function mob88Lang(){const sel=$('#lang');if(!sel)return;[...sel.options].forEach(o=>{if(!o.dataset.full)o.dataset.full=o.textContent;o.textContent=mob88On()?o.value.toUpperCase():o.dataset.full})}
+{const _ap88=mob88Apply;mob88Apply=function(){_ap88();try{mob88Lang();setTimeout(mob88Fold,60)}catch(e){}}}
+mob88Apply();
+
 /* ---------- Démarrage ---------- */
 if(window.__noMap){
   $('#map').innerHTML='<div class="nomap"><p><b>La carte n’a pas pu se charger.</b></p><p>Ce fichier doit être ouvert dans un navigateur (Chrome, Edge, Firefox ou Safari sur ordinateur) avec une connexion internet. Un aperçu de fichier, une application de messagerie ou le mode hors ligne bloquent la carte et les données en ligne.</p><p>Vous pouvez quand même saisir des coordonnées au-dessus de la carte.</p></div>';

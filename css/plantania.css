@@ -1338,3 +1338,49 @@ h1,h2,h3,h4{letter-spacing:-0.02em}
 
 :root[data-theme=dark] .wg41 h5,:root[data-theme=dark] #tlist li.grp{color:var(--ink)}
 #gmCats button[aria-pressed=true]{color:var(--onleaf)}
+/* v88 : version téléphone */
+.mob88n{display:flex;gap:10px;align-items:flex-start;margin:10px 12px 0;padding:10px 6px 10px 12px;border:1px solid var(--line);border-radius:7px;background:var(--card);font-size:14px;line-height:1.45;box-shadow:inset 3px 0 0 var(--sun)}
+.mob88n p{margin:0;flex:1}.mob88n .mob88i{font-size:18px;line-height:1.2}
+.mob88n button{flex:none;width:36px;height:36px;border:0;background:none;font-size:22px;line-height:1;color:var(--mute);padding:0;cursor:pointer}
+body.mob88 .hdr{padding:8px 12px}
+body.mob88 .hdr .in{display:flex;flex-wrap:nowrap;align-items:center;gap:6px}
+body.mob88 .hdr .brand{flex:1 1 auto;min-width:0}
+body.mob88 .hdr .brand h1{font-size:19px}
+body.mob88 #saveState{display:none}
+body.mob88 #acc55{font-size:0;min-width:40px;min-height:38px;padding:0 9px}
+body.mob88 #acc55::before{content:'👤';font-size:17px}
+body.mob88 .hdr .langsel select{width:74px;padding-left:6px;padding-right:2px}
+body.mob88 #menuList #audSw{display:flex;grid-column:1 / -1;justify-self:start;margin:2px 0 6px;order:-1}
+body.mob88 #menuList #mMob88{grid-column:1 / -1;order:-2;font-weight:600}
+body.mob88 #carte > .in > #search{display:grid;grid-template-columns:1fr auto;gap:6px;margin:0 0 12px}
+body.mob88 #carte > .in > #search .acwrap{grid-column:1 / -1}
+body.mob88 #steps ol{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;overflow:visible;padding:0}
+body.mob88 #steps li{min-width:0}
+body.mob88 #steps button{display:flex;flex-direction:column;align-items:center;gap:3px;width:100%;padding:6px 2px;font-size:11.5px;line-height:1.15;text-align:center;white-space:normal}
+body.mob88 #steps button span{overflow-wrap:anywhere}
+body.mob88 #stepIntro .in>span:not(:first-of-type),body.mob88 #stepIntro .todoh,body.mob88 #stepIntro ul.todo,body.mob88 #stepIntro .more,body.mob88 #stepIntro nav.toc{display:none!important}
+body.mob88 #stepIntro .help38{font-size:0;padding:4px;min-height:32px}
+body.mob88 #stepIntro .help38 span{font-size:12px}
+body.mob88 .sh41t h2{font-size:27px}
+body.mob88 .sh41d{display:none}
+body.mob88 #carte .mapbar,body.mob88 #maplegend,body.mob88 #parcelinfo,body.mob88 #maphint,body.mob88 #consCard,body.mob88 #itemsPanel .topo66,body.mob88 #itemsPanel .law63,body.mob88 #phHint,body.mob88 .pmopts small{display:none!important}
+body.mob88 .pmopts button{min-height:0;padding:10px 12px}
+body.mob88 .small,body.mob88 small,body.mob88 .hint{font-size:13.5px}
+body.mob88 footer.fold88 > .in > ul{display:none}
+body.mob88 footer.fold88.open88 > .in > ul{display:block}
+body.mob88 footer.fold88 > .in > b{display:block;cursor:pointer;padding:6px 0}
+body.mob88 footer.fold88 > .in > b::after{content:' ▾';color:var(--mute)}
+body.mob88 footer.fold88.open88 > .in > b::after{content:' ▴'}
+body.mob88 #look41,body.mob88 #el47w,body.mob88 #massif #styles,body.mob88 #massif .bedcard,body.mob88 .bt71,body.mob88 #export .xcard,body.mob88 #export .icscard{display:none!important}
+body.mob88 #enviesBox .envb .wtx small{display:none}
+body.mob88 #enviesBox .envb{padding:8px 10px;gap:10px;min-height:48px;align-items:center}
+body.mob88 #enviesBox .envb .wic{width:32px;height:32px;flex:none}
+body.mob88 #enviesBox .envb .wic svg{width:18px;height:18px}
+body.mob88 #enviesBox .envb .wtx b{font-size:15px;line-height:1.25}
+body.mob88 #enviesBox :has(> .envb){grid-template-columns:minmax(0,1fr)!important;gap:6px}
+body.mob88 .band > .in{padding-left:12px;padding-right:12px}
+body.mob88 .band .card{padding:14px}
+body.mob88 #export .rmode{display:grid;gap:8px}
+body.mob88 #export .rmode label{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px}
+body.mob88 #menuList #audSw button{width:auto;padding:6px 12px;border-radius:6px}
+body.mob88 #menuList #audSw button[aria-pressed=true]{background:var(--hdr)!important;color:#F6F1E6!important}
