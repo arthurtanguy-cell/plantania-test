@@ -1507,6 +1507,19 @@ body.mob88 .fb91 .fb91l{display:none}
 body.mob88 .gj91b{min-height:36px;padding:0 8px;font-size:16px}
 @media (max-width:1365px){.gj91b{padding:0;width:40px;justify-content:center}.gj91b .gj91t{display:none}}
 @media (max-width:1365px) and (min-width:1101px){.hdr .in{column-gap:12px}.hdr .langsel select{width:100px;min-width:0}}
+.r91h{margin:14px 0 6px}
+/* v91 : fiche rapide (clic droit) et étiquette de survol */
+.qe91{position:fixed;z-index:3000;width:min(360px,calc(100vw - 16px));max-height:calc(100vh - 16px);overflow:auto;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:7px;box-shadow:0 12px 32px rgba(0,0,0,.22);padding:10px 12px}
+.qe91h{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 6px}
+.qe91h b{font-size:15px}
+.qe91x{border:0;background:none;font-size:22px;line-height:1;cursor:pointer;color:var(--ink);min-width:34px;min-height:34px}
+.qe91l{list-style:none;margin:0;padding:0}
+.qe91 .frow{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.qe91 .frow label{display:grid;gap:3px;font-size:13px}
+.qe91 .frow input,.qe91 .frow select{font:inherit;font-size:15px;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);min-width:0}
+.hv91{position:fixed;z-index:2500;pointer-events:none;background:#1F3D2B;color:#fff;border-radius:6px;padding:5px 9px;font-size:13px;display:grid;gap:1px;box-shadow:0 4px 12px rgba(0,0,0,.2)}
+.hv91 span{opacity:.85;font-size:12px}
+#map.hv91on .leaflet-interactive,#map.hv91on{cursor:context-menu}
 
 /* font-v91 : grands titres en Fraunces, le reste en Source Sans 3 */
 h1,h2,.sh41t h2,.h36-s h2,.h36-cta h2,.recap40 h3,.gate41c h3,.look41 h3,.r42h h3,.o43hd h3,.sk44h h3,.rs-head h3,.how90 h3,.gj91h h3{font-family:Fraunces,Georgia,serif!important;font-weight:500!important;letter-spacing:-.01em!important;font-optical-sizing:auto}
