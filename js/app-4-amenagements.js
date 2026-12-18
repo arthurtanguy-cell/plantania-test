@@ -3297,7 +3297,7 @@ function sceneGarden42(p){const R=rng42(23);let s=`${defs42(p)}<rect width="640"
 function sceneDesk42(p){const R=rng42(3);let s=`${defs42(p)}<rect width="640" height="400" fill="#A87A52"/>`;for(let i=0;i<6;i++)s+=`<rect x="0" y="${i*68}" width="640" height="66" fill="${['#B5865C','#A27149','#B07F55'][i%3]}"/><rect x="0" y="${i*68}" width="640" height="66" fill="#000" filter="url(#${p}tex)" opacity=".7"/><path d="M0 ${i*68+66}H640" stroke="#4A2E1A" stroke-width="2" opacity=".6"/>`;
   /* plan imprimé */
   s+=`<g transform="rotate(-6 250 200)"><rect x="96" y="66" width="320" height="250" fill="#000" opacity=".35" filter="url(#${p}soft)" transform="translate(8 10)"/><rect x="96" y="66" width="320" height="250" fill="#FBF8F1"/><g transform="translate(110 80) scale(.46)">${sceneTop42(p+'m').replace(/<defs>[\s\S]*?<\/defs>/,'').replace(/url\(#([a-z0-9]+?)(sky|sun|vig|leaf|leafd|leafb|water|lawn|wood|metal|terra|soft|blur|bk|grain|tex|stripe|tile|plank|mulch)\)/g,`url(#${p}$2)`)}</g>
-   <rect x="110" y="270" width="292" height="34" fill="#FBF8F1"/><text x="118" y="290" font-family="Geist,Arial,sans-serif" font-size="15" fill="#1F3D2B">Plan d’aménagement</text><text x="118" y="302" font-family="Inter,sans-serif" font-size="8.5" fill="#6A6A60">Échelle 1/100 · Plantania</text><rect x="330" y="278" width="62" height="20" fill="none" stroke="#1F3D2B"/><text x="361" y="292" text-anchor="middle" font-family="Inter,sans-serif" font-size="8" fill="#1F3D2B">N° 01</text></g>`;
+   <rect x="110" y="270" width="292" height="34" fill="#FBF8F1"/><text x="118" y="290" font-family="'Source Sans 3',Arial,sans-serif" font-size="15" fill="#1F3D2B">Plan d’aménagement</text><text x="118" y="302" font-family="Inter,sans-serif" font-size="8.5" fill="#6A6A60">Échelle 1/100 · Plantania</text><rect x="330" y="278" width="62" height="20" fill="none" stroke="#1F3D2B"/><text x="361" y="292" text-anchor="middle" font-family="Inter,sans-serif" font-size="8" fill="#1F3D2B">N° 01</text></g>`;
   /* crayon */
   s+=`<g transform="rotate(32 480 90)"><rect x="390" y="86" width="160" height="12" fill="#000" opacity=".3" filter="url(#${p}soft)" transform="translate(4 6)"/><rect x="400" y="84" width="140" height="11" fill="#E9B83A"/><rect x="400" y="84" width="140" height="4" fill="#F5D272"/><path d="M540 84 l18 5.5 l-18 5.5Z" fill="#E7C9A0"/><path d="M553 88 l5 1.5 l-5 1.5Z" fill="#333"/><rect x="392" y="84" width="10" height="11" fill="#C7C7C7"/></g>`;
   /* transplantoir */
@@ -3306,7 +3306,7 @@ function sceneDesk42(p){const R=rng42(3);let s=`${defs42(p)}<rect width="640" he
   s+=`<ellipse cx="548" cy="118" rx="50" ry="48" fill="#000" opacity=".3" filter="url(#${p}soft)" transform="translate(8 10)"/><circle cx="548" cy="118" r="48" fill="url(#${p}terra)"/><circle cx="548" cy="118" r="38" fill="#4A3324"/><circle cx="548" cy="118" r="38" fill="#000" filter="url(#${p}grain)" opacity=".5"/>`;
   [0,72,144,216,288,36,180].forEach((a,i)=>{const L=i>4?18:30;s+=`<g transform="translate(548 118) rotate(${a})"><path d="M0 0 C${L*.25} -${L*.3} ${L*.75} -${L*.32} ${L} 0 C${L*.75} ${L*.32} ${L*.25} ${L*.3} 0 0Z" fill="${i>4?'#8CC456':'#5D9A3B'}"/><path d="M0 0 C${L*.25} -${L*.3} ${L*.75} -${L*.32} ${L} 0" fill="#B7DE8A" opacity=".35"/><path d="M1 0H${L*.9}" stroke="#3E6A2E" stroke-width=".9"/></g>`});s+=`<circle cx="548" cy="118" r="3" fill="#6E9A3E"/>`;
   /* sachet de graines */
-  s+=`<g transform="rotate(10 120 330)"><rect x="40" y="300" width="96" height="120" fill="#000" opacity=".3" filter="url(#${p}soft)" transform="translate(6 8)"/><rect x="40" y="300" width="96" height="120" fill="#F3EBDD"/><rect x="48" y="312" width="80" height="60" fill="#6E9A5A"/>${coneflower42(88,342,.8,'#D5638C',0)}<text x="88" y="390" text-anchor="middle" font-family="Geist,Arial,sans-serif" font-size="11" fill="#1F3D2B">Échinacée</text></g>`;
+  s+=`<g transform="rotate(10 120 330)"><rect x="40" y="300" width="96" height="120" fill="#000" opacity=".3" filter="url(#${p}soft)" transform="translate(6 8)"/><rect x="40" y="300" width="96" height="120" fill="#F3EBDD"/><rect x="48" y="312" width="80" height="60" fill="#6E9A5A"/>${coneflower42(88,342,.8,'#D5638C',0)}<text x="88" y="390" text-anchor="middle" font-family="'Source Sans 3',Arial,sans-serif" font-size="11" fill="#1F3D2B">Échinacée</text></g>`;
   return s+`<rect width="640" height="400" fill="url(#${p}vig)"/>`}
 function ill42(k,p){p=p||'i42'+k;const b=k==='plan'?sceneTop42(p):k==='fleurs'?sceneFlowers42(p):k==='massif'?sceneGarden42(p):sceneDesk42(p);return `<svg viewBox="0 0 640 400" class="ill42" role="img" aria-hidden="true" preserveAspectRatio="xMidYMid slice"><g class="sh41-l2">${b}</g></svg>`}
 shSvg41=function(k){return ill42(k)};
@@ -3764,7 +3764,7 @@ function cutSvg43(C){const R=rng42(31+C.L.length*7);const P='c'+Math.floor(R()*1
   const H=Math.max(yBot+soilH+40,ly+16,C.kind==='fence'?top+150:0);
   const exc=layers.filter(l=>!['bois','compo','lamb','plot','eau'].includes(l.k)).reduce((s,l)=>s+l.e,0);
   const yTopDim=deck&&dk.length?yCont0-dH:top;const dim=C.kind==='fence'?'':`<g stroke="#C9821E" stroke-width="1.3"><path d="M${X0-40} ${yTopDim}V${yBot}"/><path d="M${X0-46} ${yTopDim}h12M${X0-46} ${yBot}h12"/></g><text x="${X0-46}" y="${(yTopDim+yBot)/2}" font-size="11.5" font-weight="700" fill="#9A6B1F" transform="rotate(-90 ${X0-46} ${(yTopDim+yBot)/2})" text-anchor="middle">${nf(tot,0)} cm</text>`;
-  const title=`<text x="${X0-46}" y="22" font-family="Geist,Arial,sans-serif" font-size="17" fill="#1F3D2B">${esc(C.title)}</text><text x="${X0-46}" y="38" font-size="10.5" fill="#7A7A70">Coupe de principe · épaisseurs à l’échelle${C.kind==='pool'?' (sauf l’eau)':''} · sol ${esc(SOILN43[C.sol]||'')}</text>`;
+  const title=`<text x="${X0-46}" y="22" font-family="'Source Sans 3',Arial,sans-serif" font-size="17" fill="#1F3D2B">${esc(C.title)}</text><text x="${X0-46}" y="38" font-size="10.5" fill="#7A7A70">Coupe de principe · épaisseurs à l’échelle${C.kind==='pool'?' (sauf l’eau)':''} · sol ${esc(SOILN43[C.sol]||'')}</text>`;
   const sh=`<filter id="${P}sh" x="-10%" y="-10%" width="130%" height="130%"><feDropShadow dx="6" dy="10" stdDeviation="8" flood-color="#2b2418" flood-opacity=".22"/></filter>`;
   return{svg:`<svg viewBox="0 0 ${W} ${H+10}" class="cut43" role="img" aria-label="Coupe technique : ${esc(C.title)}"><defs>${defs}${sh}</defs><rect width="${W}" height="${H+10}" fill="#FBF8F1"/>${title}<g filter="url(#${P}sh)">${out}</g>${mk}${dim}${leg}</svg>`,tot,exc}}
 
@@ -3935,7 +3935,7 @@ function sketch44(M,opt){opt=opt||{};const R=rng42(opt.seed||44);let id=0;const 
       deco+=`<g stroke="${PAL44.ink}" stroke-width=".9"><path d="M${bx0} ${dy}H${bx1}M${bx0} ${dy-6}V${dy+6}M${bx1} ${dy-6}V${dy+6}M${bx0-4} ${dy+4}l8 -8M${bx1-4} ${dy+4}l8 -8"/><path d="M${dx} ${by0}V${by1}M${dx-6} ${by0}H${dx+6}M${dx-6} ${by1}H${dx+6}M${dx-4} ${by0+4}l8 -8M${dx-4} ${by1+4}l8 -8"/></g><text x="${(bx0+bx1)/2}" y="${dy-6}" font-family="${HAND44}" font-size="14" text-anchor="middle" fill="${PAL44.ink}">${fmt(x1-x0)} m</text><text x="${dx-8}" y="${(by0+by1)/2}" font-family="${HAND44}" font-size="14" text-anchor="middle" fill="${PAL44.ink}" transform="rotate(-90 ${dx-8} ${(by0+by1)/2})">${fmt(y1-y0)} m</text>`}
     const m=[1,2,5,10,20][[1,2,5,10,20].findIndex(v=>v*sc>110)]||20;deco+=`<g transform="translate(70 ${H-50})"><path d="M0 0H${(m*sc).toFixed(1)}M0 -5V5M${(m*sc).toFixed(1)} -5V5M${(m*sc/2).toFixed(1)} -3V3" stroke="${PAL44.ink}" stroke-width="1.3"/><text x="${(m*sc/2).toFixed(1)}" y="-9" font-family="${HAND44}" font-size="13" text-anchor="middle" fill="${PAL44.ink}">${m} m</text></g>`;
     const cw=330,ch=92,cx0=W-cw-24,cy0=H-ch-18;deco+=`<g font-family="${HAND44}" fill="${PAL44.ink}"><rect x="${cx0}" y="${cy0}" width="${cw}" height="${ch}" fill="#FFFDF7" stroke="${PAL44.ink}" stroke-width="1.2"/><path d="M${cx0} ${cy0+30}H${cx0+cw}M${cx0} ${cy0+58}H${cx0+cw}" stroke="${PAL44.ink}" stroke-width=".8"/><rect x="${cx0}" y="${cy0}" width="8" height="${ch}" fill="#C9821E"/>
-      <text x="${cx0+18}" y="${cy0+21}" font-size="15">ESQUISSE D’AMÉNAGEMENT</text><text x="${cx0+18}" y="${cy0+49}" font-size="13">${esc((M.title||'').toUpperCase().slice(0,34))}</text><text x="${cx0+18}" y="${cy0+78}" font-size="12">PLANTAÑ.IA · ${new Date().toLocaleDateString('fr-BE')}</text></g>`}
+      <text x="${cx0+18}" y="${cy0+21}" font-size="15">ESQUISSE D’AMÉNAGEMENT</text><text x="${cx0+18}" y="${cy0+49}" font-size="13">${esc((M.title||'').toUpperCase().slice(0,34))}</text><text x="${cx0+18}" y="${cy0+78}" font-size="12">PLANTANIA · ${new Date().toLocaleDateString('fr-BE')}</text></g>`}
   const defs=`<defs><pattern id="mk44" width="22" height="22" patternUnits="userSpaceOnUse" patternTransform="rotate(32)"><path d="M0 4H22M0 13H22" stroke="#000" stroke-opacity=".06" stroke-width="6" stroke-linecap="round"/></pattern>
     <filter id="wob44" x="-2%" y="-2%" width="104%" height="104%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="2.6"/></filter>
     <filter id="shd44" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="3"/></filter><filter id="pap44"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="3"/><feColorMatrix values="0 0 0 0 .4  0 0 0 0 .35  0 0 0 0 .25  0 0 0 .06 0"/></filter></defs>`;
@@ -4092,13 +4092,13 @@ function plan45(M,opt){opt=opt||{};const R=rng42(opt.seed||44);let id=0;const pr
   let lab='';const seen=new Set();labs=labs.filter(l=>{const k=l.t.split(' · ')[0];if(seen.has(k))return false;seen.add(k);return true}).slice(0,16);
   const mid=(oy+(H-mB))/2,top=labs.filter(l=>l.q[1]<mid).sort((a,b)=>a.q[0]-b.q[0]),bot=labs.filter(l=>l.q[1]>=mid).sort((a,b)=>a.q[0]-b.q[0]);
   const place=(arr,yT,up)=>{let lastX=-1e9;const xmax=up?W-250:W-590;arr.forEach(l=>{let x=Math.max(30,Math.min(xmax,l.q[0]-30));if(x<lastX+140)x=lastX+140;lastX=x;const pr=l.t.split(' · ');const L1=pr[0].toUpperCase(),L2=pr[1]||'';
-    lab+=`<text x="${x}" y="${yT}" font-family="Geist,Arial,sans-serif" font-size="12" font-weight="700" letter-spacing=".6" fill="#2A2B26">${esc(L1.length>26?L1.slice(0,25)+'…':L1)}</text>${L2?`<text x="${x}" y="${yT+14}" font-family="Geist,Arial,sans-serif" font-size="11" font-style="italic" fill="#55594F">${esc(L2)}</text>`:''}`;
+    lab+=`<text x="${x}" y="${yT}" font-family="'Source Sans 3',Arial,sans-serif" font-size="12" font-weight="700" letter-spacing=".6" fill="#2A2B26">${esc(L1.length>26?L1.slice(0,25)+'…':L1)}</text>${L2?`<text x="${x}" y="${yT+14}" font-family="'Source Sans 3',Arial,sans-serif" font-size="11" font-style="italic" fill="#55594F">${esc(L2)}</text>`:''}`;
     const ay=up?yT+(L2?20:6):yT-14,ex=l.q[0],ey=l.q[1];lab+=`<path d="M${x} ${up?yT+(L2?18:4):yT-14}H${x+24}L${ex.toFixed(1)} ${ey.toFixed(1)}" fill="none" stroke="#2A2B26" stroke-width=".8"/><circle cx="${ex.toFixed(1)}" cy="${ey.toFixed(1)}" r="2.4" fill="#2A2B26" stroke="#fff" stroke-width=".8"/>`})};
   if(lab_){place(top,44,true);place(bot,H-mB+104,false)}
-  let deco='';if(lab_){const nA=-th+Math.PI/2,nx=W-62,ny=62,rd=(-nA*180/Math.PI+90).toFixed(1);deco+=`<g transform="translate(${nx} ${ny}) rotate(${rd})"><circle r="24" fill="#FFFDF7" stroke="#2A2B26" stroke-width=".8"/><path d="M0 -21 L6 0 L0 5 L-6 0Z" fill="#2A2B26"/><path d="M0 21 L6 0 L0 -5 L-6 0Z" fill="#FFFDF7" stroke="#2A2B26" stroke-width=".7"/><text y="-28" font-family="Geist,Arial,sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#2A2B26" transform="rotate(${-rd} 0 -28)">N</text></g>`;
-    if(M.parcel){const fmt=v=>v.toFixed(2).replace('.',','),bx0=ox,bx1=ox+(x1-x0)*sc,by0=oy,by1=oy+(y1-y0)*sc,dy=by1+46,dx=bx0-48;deco+=`<g stroke="#2A2B26" stroke-width=".8"><path d="M${bx0} ${dy}H${bx1}M${bx0} ${dy-7}V${dy+7}M${bx1} ${dy-7}V${dy+7}M${bx0-5} ${dy+5}l10 -10M${bx1-5} ${dy+5}l10 -10"/><path d="M${dx} ${by0}V${by1}M${dx-7} ${by0}H${dx+7}M${dx-7} ${by1}H${dx+7}M${dx-5} ${by0+5}l10 -10M${dx-5} ${by1+5}l10 -10"/></g><text x="${(bx0+bx1)/2}" y="${dy-7}" font-family="Geist,Arial,sans-serif" font-size="12.5" font-weight="600" text-anchor="middle" fill="#2A2B26">${fmt(x1-x0)} m</text><text x="${dx-9}" y="${(by0+by1)/2}" font-family="Geist,Arial,sans-serif" font-size="12.5" font-weight="600" text-anchor="middle" fill="#2A2B26" transform="rotate(-90 ${dx-9} ${(by0+by1)/2})">${fmt(y1-y0)} m</text>`}
-    const m=[1,2,5,10,20][[1,2,5,10,20].findIndex(v=>v*sc>100)]||20;deco+=`<g transform="translate(${W-362} ${H-122})" font-family="Geist,Arial,sans-serif" font-size="11" fill="#2A2B26"><rect width="${(m*sc/2).toFixed(1)}" height="6" fill="#2A2B26"/><rect x="${(m*sc/2).toFixed(1)}" width="${(m*sc/2).toFixed(1)}" height="6" fill="#fff" stroke="#2A2B26" stroke-width=".8"/><text y="-5">0</text><text x="${(m*sc).toFixed(1)}" y="-5" text-anchor="middle">${m} m</text></g>`;
-    const cw=340,ch=84,cx0=W-cw-22,cy0=H-ch-16;deco+=`<g font-family="Geist,Arial,sans-serif" fill="#2A2B26"><rect x="${cx0}" y="${cy0}" width="${cw}" height="${ch}" fill="#FFFDF7" stroke="#2A2B26" stroke-width=".9"/><rect x="${cx0}" y="${cy0}" width="${cw}" height="24" fill="#1F3D2B"/><text x="${cx0+12}" y="${cy0+16.5}" font-size="11.5" font-weight="700" letter-spacing="1.2" fill="#F6F1E6">PLAN D’AMÉNAGEMENT · ESQUISSE</text><text x="${cx0+12}" y="${cy0+46}" font-family="Geist,Arial,sans-serif" font-size="17">${esc((M.title||'').slice(0,36))}</text><text x="${cx0+12}" y="${cy0+70}" font-size="11" fill="#55594F">Plantania · ${new Date().toLocaleDateString('fr-BE')} · document indicatif</text><rect x="${cx0}" y="${cy0+24}" width="5" height="${ch-24}" fill="#C9821E"/></g>`}
+  let deco='';if(lab_){const nA=-th+Math.PI/2,nx=W-62,ny=62,rd=(-nA*180/Math.PI+90).toFixed(1);deco+=`<g transform="translate(${nx} ${ny}) rotate(${rd})"><circle r="24" fill="#FFFDF7" stroke="#2A2B26" stroke-width=".8"/><path d="M0 -21 L6 0 L0 5 L-6 0Z" fill="#2A2B26"/><path d="M0 21 L6 0 L0 -5 L-6 0Z" fill="#FFFDF7" stroke="#2A2B26" stroke-width=".7"/><text y="-28" font-family="'Source Sans 3',Arial,sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#2A2B26" transform="rotate(${-rd} 0 -28)">N</text></g>`;
+    if(M.parcel){const fmt=v=>v.toFixed(2).replace('.',','),bx0=ox,bx1=ox+(x1-x0)*sc,by0=oy,by1=oy+(y1-y0)*sc,dy=by1+46,dx=bx0-48;deco+=`<g stroke="#2A2B26" stroke-width=".8"><path d="M${bx0} ${dy}H${bx1}M${bx0} ${dy-7}V${dy+7}M${bx1} ${dy-7}V${dy+7}M${bx0-5} ${dy+5}l10 -10M${bx1-5} ${dy+5}l10 -10"/><path d="M${dx} ${by0}V${by1}M${dx-7} ${by0}H${dx+7}M${dx-7} ${by1}H${dx+7}M${dx-5} ${by0+5}l10 -10M${dx-5} ${by1+5}l10 -10"/></g><text x="${(bx0+bx1)/2}" y="${dy-7}" font-family="'Source Sans 3',Arial,sans-serif" font-size="12.5" font-weight="600" text-anchor="middle" fill="#2A2B26">${fmt(x1-x0)} m</text><text x="${dx-9}" y="${(by0+by1)/2}" font-family="'Source Sans 3',Arial,sans-serif" font-size="12.5" font-weight="600" text-anchor="middle" fill="#2A2B26" transform="rotate(-90 ${dx-9} ${(by0+by1)/2})">${fmt(y1-y0)} m</text>`}
+    const m=[1,2,5,10,20][[1,2,5,10,20].findIndex(v=>v*sc>100)]||20;deco+=`<g transform="translate(${W-362} ${H-122})" font-family="'Source Sans 3',Arial,sans-serif" font-size="11" fill="#2A2B26"><rect width="${(m*sc/2).toFixed(1)}" height="6" fill="#2A2B26"/><rect x="${(m*sc/2).toFixed(1)}" width="${(m*sc/2).toFixed(1)}" height="6" fill="#fff" stroke="#2A2B26" stroke-width=".8"/><text y="-5">0</text><text x="${(m*sc).toFixed(1)}" y="-5" text-anchor="middle">${m} m</text></g>`;
+    const cw=340,ch=84,cx0=W-cw-22,cy0=H-ch-16;deco+=`<g font-family="'Source Sans 3',Arial,sans-serif" fill="#2A2B26"><rect x="${cx0}" y="${cy0}" width="${cw}" height="${ch}" fill="#FFFDF7" stroke="#2A2B26" stroke-width=".9"/><rect x="${cx0}" y="${cy0}" width="${cw}" height="24" fill="#1F3D2B"/><text x="${cx0+12}" y="${cy0+16.5}" font-size="11.5" font-weight="700" letter-spacing="1.2" fill="#F6F1E6">PLAN D’AMÉNAGEMENT · ESQUISSE</text><text x="${cx0+12}" y="${cy0+46}" font-family="'Source Sans 3',Arial,sans-serif" font-size="17">${esc((M.title||'').slice(0,36))}</text><text x="${cx0+12}" y="${cy0+70}" font-size="11" fill="#55594F">Plantania · ${new Date().toLocaleDateString('fr-BE')} · document indicatif</text><rect x="${cx0}" y="${cy0+24}" width="5" height="${ch-24}" fill="#C9821E"/></g>`}
   return `<svg viewBox="0 0 ${W} ${H}" class="sk44" role="img" aria-label="Plan d’aménagement"${opt.slice?' preserveAspectRatio="xMidYMid slice"':''}>${pdefs45()}<rect width="${W}" height="${H}" fill="#FBFAF5"/>${g0}${g1}${g2}${g3}${lab}${deco}</svg>`}
 sketch44=plan45;
 try{sh41()}catch(e){}
@@ -4241,10 +4241,16 @@ function hand46(M,opt){opt=opt||{};const R=rng42(opt.seed||46);let id=0;const pr
   const ox=(W-(x1-x0)*sc)/2,oy=mT+((H-mT-mB)-(y1-y0)*sc)/2,X=p=>{const q=rot(p);return[ox+(q[0]-x0)*sc,oy+(y1-q[1])*sc]},XP=P=>P.map(X);
   const inside=(P,n,pad)=>{const b=[Math.min(...P.map(p=>p[0])),Math.min(...P.map(p=>p[1])),Math.max(...P.map(p=>p[0])),Math.max(...P.map(p=>p[1]))],out=[];let g=0;while(out.length<n&&g<n*40){g++;const q=[b[0]+R()*(b[2]-b[0]),b[1]+R()*(b[3]-b[1])];if(pip44(q,P)&&(!pad||P.every((a,i)=>{const bq=P[(i+1)%P.length],vx=bq[0]-a[0],vy=bq[1]-a[1],L2=vx*vx+vy*vy||1,t=Math.max(0,Math.min(1,((q[0]-a[0])*vx+(q[1]-a[1])*vy)/L2));return Math.hypot(a[0]+vx*t-q[0],a[1]+vy*t-q[1])>pad})))out.push(q)}return out};
   const SOFT=new Set(['lawn','meadow','forest','bed','shrubbed','pond']);
-  let g0='',g1='',g2='',g3='',labs=[];
+  let g0='',g1='',g2='',g3='',labs=[],LU91=0;
+  const lawnU91=()=>{const LP=M.items.filter(x=>x.t==='lawn'&&x.P&&x.P.length>2).map(x=>{const Q=XP(x.P);return Q.length>2?chaikin46(Q,3,true):Q});if(!LP.length)return'';
+    const A=[].concat(...LP),bx0=Math.min(...A.map(p=>p[0])),by0=Math.min(...A.map(p=>p[1])),bx1=Math.max(...A.map(p=>p[0])),by1=Math.max(...A.map(p=>p[1]));
+    const k=nid(),f1=nid(),f2=nid(),ps=LP.map(Q=>`<path d="${pathOf46(Q)}"/>`).join(''),fr=`filterUnits="userSpaceOnUse" x="0" y="0" width="${W}" height="${H}"`;
+    const tex=marker46([[bx0,by0],[bx1,by0],[bx1,by1],[bx0,by1]],HP46.lawn,R,nid(),{dark:HP46.lawnD,ew:.1,edge:0});
+    return `<clipPath id="${k}">${ps}</clipPath><filter id="${f1}" ${fr}><feMorphology in="SourceAlpha" operator="erode" radius="8" result="e"/><feComposite in="SourceGraphic" in2="e" operator="out"/></filter><filter id="${f2}" ${fr}><feMorphology in="SourceAlpha" operator="erode" radius="1" result="e"/><feComposite in="SourceGraphic" in2="e" operator="out"/></filter>`
+      +`<g class="lawn91" clip-path="url(#${k})">${tex}</g><g fill="${HP46.lawnD}" opacity=".55" filter="url(#${f1})">${ps}</g><g fill="${HP46.ink}" opacity=".85" filter="url(#${f2})">${ps}</g>`};
   const order=['meadow','lawn','forest','grav','pave','deck','potager','pool','pond','bed','shrubbed','steps','obj','house','wall','fence','climber','hedge','tree'];
   M.items.slice().sort((a,b)=>order.indexOf(a.t)-order.indexOf(b.t)||(b.r||0)-(a.r||0)).forEach(it=>{let P=it.P?XP(it.P):null;if(P&&SOFT.has(it.t)&&P.length>2)P=chaikin46(P,3,true);
-    if(it.t==='lawn'||it.t==='meadow'||it.t==='forest'){g0+=marker46(P,it.t==='lawn'?HP46.lawn:it.t==='meadow'?HP46.meadow:'#B9DA8A',R,nid(),{dark:HP46.lawnD,ew:16,edge:.55})+hline46(P,1,R,.9,HP46.ink);inside(P,Math.round(Math.min(160,Math.round(Math.abs(polyA44(P))/900)+4)*QD46()),10).forEach(q=>{g1+=`<path d="M${(q[0]-3).toFixed(1)} ${q[1].toFixed(1)}l1.5 -4l1.5 4l1.5 -3l1.5 3" fill="none" stroke="#6E9A42" stroke-width=".7" stroke-linecap="round" stroke-linejoin="round" opacity=".7"/>`});
+    if(it.t==='lawn'||it.t==='meadow'||it.t==='forest'){if(it.t==='lawn'){if(!LU91){LU91=1;g0+=lawnU91()}}else g0+=marker46(P,it.t==='meadow'?HP46.meadow:'#B9DA8A',R,nid(),{dark:HP46.lawnD,ew:16,edge:.55})+hline46(P,1,R,.9,HP46.ink);inside(P,Math.round(Math.min(160,Math.round(Math.abs(polyA44(P))/900)+4)*QD46()),10).forEach(q=>{g1+=`<path d="M${(q[0]-3).toFixed(1)} ${q[1].toFixed(1)}l1.5 -4l1.5 4l1.5 -3l1.5 3" fill="none" stroke="#6E9A42" stroke-width=".7" stroke-linecap="round" stroke-linejoin="round" opacity=".7"/>`});
       if(it.t==='meadow')inside(P,Math.round(Math.min(400,Math.round(Math.abs(polyA44(P))/120))*QD46()),0).forEach((q,i)=>{g1+=`<circle cx="${q[0].toFixed(1)}" cy="${q[1].toFixed(1)}" r="1.6" fill="${HP46.flowers[i%5]}"/>`});
       if(it.t==='forest')inside(P,Math.min(40,Math.round(Math.abs(polyA44(P))/(sc*sc*7))+3),sc*1.2).forEach(q=>{g3+=tree46(q[0],q[1],sc*(1.2+R()*.8),R,nid())})}
     else if(it.t==='grav'||(it.t==='pave'&&it.open)){g1+=marker46(P,HP46.grav,R,nid(),{edge:.35,ew:6})+hline46(P,1,R,1.1,HP46.ink,{over:1});inside(P,Math.round(Math.min(500,Math.round(Math.abs(polyA44(P))/50))*QD46()),0).forEach(q=>{g1+=`<circle cx="${q[0].toFixed(1)}" cy="${q[1].toFixed(1)}" r=".8" fill="#9C927F"/>`})}
@@ -4282,7 +4288,7 @@ function hand46(M,opt){opt=opt||{};const R=rng42(opt.seed||46);let id=0;const pr
   let deco='';if(lab_){const nA=-th+Math.PI/2,nx=W-62,ny=62,rd=(-nA*180/Math.PI+90).toFixed(1);deco+=`<g transform="translate(${nx} ${ny}) rotate(${rd})"><path d="M0 -26 L7 10 L0 4 L-7 10Z" fill="${HP46.ink}"/><circle r="18" fill="none" stroke="${HP46.ink}" stroke-width=".8"/></g><text x="${nx}" y="${ny+40}" font-family="${HAND44}" font-size="15" text-anchor="middle" fill="${HP46.ink}">N</text>`;
     const m=[1,2,5,10,20][[1,2,5,10,20].findIndex(v=>v*sc>100)]||20;deco+=`<g transform="translate(${W-372} ${H-136})" font-family="${HAND44}" font-size="13" fill="${HP46.ink}">${hline46([[0,0],[m*sc,0]],0,R,1.4,HP46.ink)}${hline46([[0,-5],[0,5]],0,R,1.2)}${hline46([[m*sc,-5],[m*sc,5]],0,R,1.2)}<text x="${(m*sc/2).toFixed(1)}" y="-9" text-anchor="middle">${m} m</text></g>`;
     const cw=350,ch=96,cx0=W-cw-22,cy0=H-ch-18;deco+=`<g font-family="${HAND44}" fill="${HP46.ink}"><rect x="${cx0}" y="${cy0}" width="${cw}" height="${ch}" fill="#FFFFFF"/>${hline46([[cx0,cy0],[cx0+cw,cy0],[cx0+cw,cy0+ch],[cx0,cy0+ch]],1,R,1.2,HP46.ink,{over:1,j:.4})}${hline46([[cx0,cy0+32],[cx0+cw,cy0+32]],0,R,.8)}${hline46([[cx0,cy0+62],[cx0+cw,cy0+62]],0,R,.8)}
-      <text x="${cx0+cw/2}" y="${cy0+22}" font-size="16" text-anchor="middle">ESQUISSE D’AMÉNAGEMENT</text><text x="${cx0+cw/2}" y="${cy0+52}" font-size="14" text-anchor="middle">${esc((M.title||'').toUpperCase().slice(0,32))}</text><text x="${cx0+cw/2}" y="${cy0+84}" font-size="13" text-anchor="middle">PLANTAÑ.IA · ${new Date().toLocaleDateString('fr-BE')}</text></g>`}
+      <text x="${cx0+cw/2}" y="${cy0+22}" font-size="16" text-anchor="middle">ESQUISSE D’AMÉNAGEMENT</text><text x="${cx0+cw/2}" y="${cy0+52}" font-size="14" text-anchor="middle">${esc((M.title||'').toUpperCase().slice(0,32))}</text><text x="${cx0+cw/2}" y="${cy0+84}" font-size="13" text-anchor="middle">PLANTANIA · ${new Date().toLocaleDateString('fr-BE')}</text></g>`}
   return `<svg viewBox="0 0 ${W} ${H}" class="sk44" role="img" aria-label="Plan d’aménagement dessiné"${opt.slice?' preserveAspectRatio="xMidYMid slice"':''}><rect width="${W}" height="${H}" fill="#FFFFFF"/>${g0}${g1}${g2}${g3}${lab}${deco}</svg>`}
 sketch44=hand46;
 try{sh41()}catch(e){}
@@ -4387,7 +4393,7 @@ function elev47(opt){opt=opt||{};const D=elevData47(opt.L);if(!D)return'';const 
       deco+=`<path d="M${ax} ${ay}Q${mx2.toFixed(1)} ${my2.toFixed(1)} ${ex.toFixed(1)} ${ey.toFixed(1)}" fill="none" stroke="${ink}" stroke-width=".8"/><path d="M${ex.toFixed(1)} ${ey.toFixed(1)}l${(-Math.cos(an-.4)*8).toFixed(1)} ${(-Math.sin(an-.4)*8).toFixed(1)}M${ex.toFixed(1)} ${ey.toFixed(1)}l${(-Math.cos(an+.4)*8).toFixed(1)} ${(-Math.sin(an+.4)*8).toFixed(1)}" stroke="${ink}" stroke-width=".8" stroke-linecap="round"/>`})}
   if(lab_){const gyl=Math.round(band+maxh*sc*1.05+(nr-1)*rowH),bx=(W-seg*sc)/2+15,mm=[1,2,5][[1,2,5].findIndex(v=>v*sc>90)]||5;deco+=`<g transform="translate(${bx.toFixed(1)} ${gyl+soil+44})" font-family="${HAND44}" font-size="13" fill="${ink}">${hline46([[0,0],[mm*sc,0]],0,R,1.3,ink)}${hline46([[0,-5],[0,5]],0,R,1.1)}${hline46([[mm*sc,-5],[mm*sc,5]],0,R,1.1)}<text x="${(mm*sc/2).toFixed(1)}" y="-8" text-anchor="middle">${mm} m</text></g>`;
     if(opt.cart!==false){const cw=330,ch=92,cx0=W-cw-20,cy0=H-ch-14,nm=((PRJ&&PRJ.name)||'').toUpperCase();deco+=`<g font-family="${HAND44}" fill="${ink}"><rect x="${cx0}" y="${cy0}" width="${cw}" height="${ch}" fill="#FFFFFF"/>${hline46([[cx0,cy0],[cx0+cw,cy0],[cx0+cw,cy0+ch],[cx0,cy0+ch]],1,R,1.1,ink,{over:1,j:.4})}${hline46([[cx0,cy0+30],[cx0+cw,cy0+30]],0,R,.8)}${hline46([[cx0,cy0+60],[cx0+cw,cy0+60]],0,R,.8)}
-      <text x="${cx0+cw/2}" y="${cy0+21}" font-size="15" text-anchor="middle">${esc(tr47('Coupe du massif · vue de face').toUpperCase())}</text><text x="${cx0+cw/2}" y="${cy0+50}" font-size="13" text-anchor="middle">${esc(nm.length>34?nm.slice(0,33)+'…':nm)}</text><text x="${cx0+cw/2}" y="${cy0+81}" font-size="12" text-anchor="middle">${esc(((typeof LANG!=='undefined'&&LANG!=='fr'?'In ':'En ')+tr47(MOIS47[m-1])).toUpperCase())} · PLANTAÑ.IA · ${new Date().toLocaleDateString('fr-BE')}</text></g>`}}
+      <text x="${cx0+cw/2}" y="${cy0+21}" font-size="15" text-anchor="middle">${esc(tr47('Coupe du massif · vue de face').toUpperCase())}</text><text x="${cx0+cw/2}" y="${cy0+50}" font-size="13" text-anchor="middle">${esc(nm.length>34?nm.slice(0,33)+'…':nm)}</text><text x="${cx0+cw/2}" y="${cy0+81}" font-size="12" text-anchor="middle">${esc(((typeof LANG!=='undefined'&&LANG!=='fr'?'In ':'En ')+tr47(MOIS47[m-1])).toUpperCase())} · PLANTANIA · ${new Date().toLocaleDateString('fr-BE')}</text></g>`}}
   EL47N++;return `<svg viewBox="0 0 ${W} ${H}" class="sk44 el47" role="img" aria-label="Coupe du massif en ${MOIS47[m-1]}"><rect width="${W}" height="${H}" fill="#FFFFFF"/>${s}${deco}</svg>`}
 /* carte dans « Mes résultats » */
 const EL47S=[[4,'Printemps'],[6,'Début d’été'],[8,'Été'],[10,'Automne'],[1,'Hiver']];
@@ -4819,7 +4825,7 @@ function swDraw54(cv,c){const x=cv.getContext('2d'),W=cv.width,H=cv.height,S_=sw
   const bb=[cl-span.lat/2,cg-span.lon/2,cl+span.lat/2,cg+span.lon/2],P=p=>[(p[1]-bb[1])/(bb[3]-bb[1])*W,(bb[2]-p[0])/(bb[2]-bb[0])*H];
   if(S_){const I=S_.I,sx=(bb[1]-I.bb[1])/(I.bb[3]-I.bb[1])*I.W,sy=(I.bb[2]-bb[2])/(I.bb[2]-I.bb[0])*I.H,sw=(bb[3]-bb[1])/(I.bb[3]-I.bb[1])*I.W,sh=(bb[2]-bb[0])/(I.bb[2]-I.bb[0])*I.H;try{x.drawImage(S_.c,sx,sy,sw,sh,0,0,W,H)}catch(e){}}
   x.lineWidth=3;x.strokeStyle='#FFD54A';x.setLineDash([7,5]);x.shadowColor='rgba(0,0,0,.7)';x.shadowBlur=4;x.beginPath();G.forEach((p,k)=>{const [a,b]=P(p);k?x.lineTo(a,b):x.moveTo(a,b)});if(c.cat!=='hedge')x.closePath();x.stroke();x.setLineDash([]);x.shadowBlur=0;
-  const sc=W/ext,len=Math.pow(10,Math.floor(Math.log10(ext/3))),bl=(ext/3>=5*len?5*len:ext/3>=2*len?2*len:len)*sc;x.fillStyle='rgba(0,0,0,.55)';x.fillRect(8,H-24,bl+40,18);x.fillStyle='#fff';x.fillRect(12,H-14,bl,3);x.font='11px Geist,Arial,sans-serif';x.fillText(`${Math.round(bl/sc)} m`,16+bl,H-10);
+  const sc=W/ext,len=Math.pow(10,Math.floor(Math.log10(ext/3))),bl=(ext/3>=5*len?5*len:ext/3>=2*len?2*len:len)*sc;x.fillStyle='rgba(0,0,0,.55)';x.fillRect(8,H-24,bl+40,18);x.fillStyle='#fff';x.fillRect(12,H-14,bl,3);x.font='11px "Source Sans 3",Arial,sans-serif';x.fillText(`${Math.round(bl/sc)} m`,16+bl,H-10);
   return S_?S_.lab:'pas de photo disponible : seul le contour est montré'}
 function swHi54(c){try{if(!SW54.hl)SW54.hl=L.layerGroup().addTo(map);SW54.hl.clearLayers();const G=swGeom54(c);if(!G.length)return;const o={color:'#FFD54A',weight:4,dashArray:'8 6',fill:c.cat!=='hedge',fillOpacity:.15};
   (c.cat==='hedge'?L.polyline(G,o):L.polygon(G,o)).addTo(SW54.hl);if(map.fitBounds)map.fitBounds(L.latLngBounds(G),{padding:[80,80],maxZoom:20})}catch(e){}}
@@ -7406,6 +7412,187 @@ document.addEventListener('submit',async e=>{if(e.target!==form)return;e.prevent
 },true);
 const mp=$('#mProb');if(mp)mp.addEventListener('click',()=>setTimeout(()=>{const b=$('#fbBad');if(b)b.focus()},60));
 })();
+
+/* v91 : le carnet d'observations alimente la science — photo avec lieu et date (EXIF), plateformes du pays
+   (iNaturalist, Observations.be / Waarnemingen.be, Waarneming.nl, iNaturalist.lu, Observation.org) et export CSV pour iNaturalist */
+const SCI91={photo:null,blur:false};
+function sciT91(s){try{return tr80(s)}catch(e){return s}}
+function sciPlat91(){const c=(typeof ctry74==='function'&&ctry74())||'be';let reg='';try{reg=c==='be'&&typeof regionKey==='function'?regionKey():''}catch(e){}
+  const iN={n:'iNaturalist',u:'https://www.inaturalist.org/observations/upload',d:'réseau mondial'};
+  if(c==='lu')return[{n:'iNaturalist Luxembourg',u:'https://inaturalist.lu/observations/upload',d:'portail national du Musée national d’histoire naturelle'},{n:'Observation.org',u:'https://observation.org',d:'repris par le Musée (Mdata)'}];
+  if(c==='nl')return[{n:'Waarneming.nl',u:'https://waarneming.nl',d:'Nationale Databank Flora en Fauna'},iN];
+  if(c==='fr')return[iN,{n:'Observation.org',u:'https://observation.org',d:'réseau européen'}];
+  const ob={n:'Observations.be',u:'https://observations.be',d:'Wallonie et Bruxelles (Natagora)'},wa={n:'Waarnemingen.be',u:'https://waarnemingen.be',d:'Vlaanderen en Brussel (Natuurpunt)'};
+  return reg==='vla'?[wa,iN,ob]:reg==='bxl'?[ob,wa,iN]:[ob,iN,wa]}
+function sciWhen91(o){const t=parseInt(o&&o.id,36);const d=isFinite(t)&&t>1.5e12&&t<4e12?new Date(t):new Date();return d}
+function sciPos91(blur){if(S.lat==null)return null;const k=blur?100:1e6;return[Math.round(S.lat*k)/k,Math.round(S.lon*k)/k]}
+/* segment EXIF (APP1) : description, logiciel, date de prise de vue et position GPS — lu par iNaturalist et Observation.org au dépôt */
+function exifSeg91(o){const enc=s=>{const a=[];for(const ch of String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'')){const c=ch.charCodeAt(0);a.push(c>31&&c<127?c:63)}a.push(0);return a};
+  const desc=enc(o.desc||''),soft=enc('Plantania (plantania.be)'),dto=enc(o.dt);
+  const u16=v=>[(v>>8)&255,v&255],u32=v=>[(v>>>24)&255,(v>>>16)&255,(v>>>8)&255,v&255];let data=[];const D0=146;
+  const put=a=>{const off=D0+data.length;data=data.concat(a);if(data.length%2)data.push(0);return off};
+  const ent=(tag,type,n,b)=>[...u16(tag),...u16(type),...u32(n),...(b.length<=4?b.concat([0,0,0,0]).slice(0,4):u32(put(b)))];
+  const dms=v=>{v=Math.abs(v);const d=Math.floor(v),mf=(v-d)*60,m=Math.floor(mf),s=Math.round((mf-m)*600000);return[[d,1],[m,1],[s,10000]]};
+  const rat=r=>[].concat(...r.map(([n,d])=>[...u32(n),...u32(d)]));
+  const ifd0=[...u16(4),...ent(0x010E,2,desc.length,desc),...ent(0x0131,2,soft.length,soft),...ent(0x8769,4,1,u32(62)),...ent(0x8825,4,1,u32(80)),...u32(0)];
+  const exif=[...u16(1),...ent(0x9003,2,dto.length,dto),...u32(0)];
+  const gps=o.pos?[...u16(5),...ent(0,1,4,[2,3,0,0]),...ent(1,2,2,[o.pos[0]>=0?78:83,0]),...ent(2,5,3,rat(dms(o.pos[0]))),...ent(3,2,2,[o.pos[1]>=0?69:87,0]),...ent(4,5,3,rat(dms(o.pos[1]))),...u32(0)]:[...u16(0),...u32(0)];
+  while(gps.length<66)gps.push(0);
+  const tiff=[0x4D,0x4D,0,42,0,0,0,8,...ifd0,...exif,...gps,...data],L=tiff.length+8;
+  return new Uint8Array([0xFF,0xE1,(L>>8)&255,L&255,0x45,0x78,0x69,0x66,0,0,...tiff])}
+function exifJpeg91(du,o){const bin=atob(String(du).split(',')[1]||'');const u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);
+  if(u[0]!==0xFF||u[1]!==0xD8)return null;let p=2;const keep=[];
+  while(p<u.length-4&&u[p]===0xFF){const m=u[p+1];if(m===0xDA)break;const L=(u[p+2]<<8)|u[p+3];if(m!==0xE0&&m!==0xE1)keep.push(u.slice(p,p+2+L));p+=2+L}
+  return new Blob([new Uint8Array([0xFF,0xD8]),exifSeg91(o),...keep,u.slice(p)],{type:'image/jpeg'})}
+async function sciJpeg91(url){if(/^data:image\/jpe?g/i.test(url))return url;
+  const im=await new Promise((ok,ko)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=ko;i.src=url});const c=document.createElement('canvas');c.width=im.naturalWidth;c.height=im.naturalHeight;c.getContext('2d').drawImage(im,0,0);return c.toDataURL('image/jpeg',.92)}
+const p2_91=n=>String(n).padStart(2,'0');
+function sciName91(o){return o.la||o.fr||''}
+async function sciDownload91(o){const ph=SCI91.photo&&SCI91.photo.id===o.id?SCI91.photo.url:null;if(!ph)return false;
+  const d=sciWhen91(o),dt=`${d.getFullYear()}:${p2_91(d.getMonth()+1)}:${p2_91(d.getDate())} ${p2_91(d.getHours())}:${p2_91(d.getMinutes())}:${p2_91(d.getSeconds())}`;
+  const b=exifJpeg91(await sciJpeg91(ph),{desc:sciName91(o)+(o.fr&&o.la?' ('+o.fr+')':''),dt,pos:sciPos91(SCI91.blur)});if(!b)return false;
+  const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=`${(sciName91(o)||'observation').replace(/[^A-Za-z0-9]+/g,'_')}_${d.getFullYear()}-${p2_91(d.getMonth()+1)}-${p2_91(d.getDate())}.jpg`;
+  document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000);SCI91.lastBlob=b;return true}
+function sciBox91(o){if(!o||o.kind!=='esp'||!sciName91(o))return'';const hasPh=SCI91.photo&&SCI91.photo.id===o.id,T=sciT91;
+  return `<details class="sci91" open><summary>🔬 ${esc(T('Faire compter cette observation pour la science'))}</summary>
+   <p class="small">${esc(T('Les naturalistes et les chercheurs suivent la faune et la flore grâce aux observations du public. Déposée sur une plateforme, votre photo est vérifiée par des spécialistes puis versée dans les bases de données scientifiques (GBIF).'))}</p>
+   <ol class="small sci91o"><li>${esc(T(hasPh?'Téléchargez la photo : le lieu et la date y sont inscrits.':'Reprenez la photo d’origine sur votre appareil.'))}</li><li>${esc(T('Ouvrez la plateforme (compte gratuit) et déposez la photo : le lieu et la date se remplissent seuls.'))}</li><li>${esc(T('Collez le nom de l’espèce, vérifiez et publiez.'))}</li></ol>
+   <div class="chips">${hasPh?`<button type="button" class="pri" data-sci91="dl" data-id="${esc(o.id)}">⬇ ${esc(T('Télécharger la photo (lieu et date inclus)'))}</button>`:''}<button type="button" data-sci91="copy" data-n="${esc(sciName91(o))}">${esc(T('Copier le nom'))} : <i>${esc(sciName91(o))}</i></button></div>
+   <label class="chk small"><input type="checkbox" data-sci91="blur"${SCI91.blur?' checked':''}> ${esc(T('Arrondir la position à environ 1 km (vie privée)'))}</label>
+   <div class="chips sci91p">${sciPlat91().map(p=>`<a class="btnlike" href="${p.u}" target="_blank" rel="noopener">${esc(p.n)} <small>· ${esc(T(p.d))}</small></a>`).join('')}</div>
+   <p class="small note">${esc(T('Astuce : sur iNaturalist, choisissez « Géoconfidentialité : masquée » pour cacher l’emplacement exact de votre jardin. Les espèces plantées ou cultivées doivent être signalées comme « cultivées ».'))}</p>
+   <p class="small" id="sci91msg" aria-live="polite"></p></details>`}
+function sciCsv91(){const O=(S.obs74||[]).filter(o=>o.kind==='esp'&&sciName91(o));if(!O.length)return'';const q=v=>{v=String(v==null?'':v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
+  const pos=sciPos91(SCI91.blur),pl=(typeof PLACE!=='undefined'&&PLACE&&PLACE.commune)||'';
+  const rows=[['Taxon name','Date observed','Description','Place name','Latitude / y coord / northing','Longitude / x coord / easting','Tags','Geoprivacy']];
+  O.forEach(o=>{const d=sciWhen91(o);rows.push([sciName91(o),`${d.getFullYear()}-${p2_91(d.getMonth()+1)}-${p2_91(d.getDate())} ${p2_91(d.getHours())}:${p2_91(d.getMinutes())}`,
+    `Observé au jardin${o.fr&&o.la?' : '+o.fr:''}. Identification ${o.src||''}${o.conf!=null?' ('+Math.round(o.conf*100)+' %)':''} via Plantania, à vérifier.`,pl,pos?pos[0]:'',pos?pos[1]:'','Plantania','obscured'])});
+  return rows.map(r=>r.map(q).join(',')).join('\n')}
+/* branchements sur le carnet existant */
+{const _g=obsGo74;obsGo74=async function(){const sh=(OBS74.shots||[]).slice();const r=await _g.apply(this,arguments);try{if(OBS74.last&&sh.length&&OBS74.last.kind==='esp'){SCI91.photo={id:OBS74.last.id,url:sh[0].url};renderObs74()}}catch(e){}return r}}
+{const _r=obsRes74;obsRes74=function(o){return _r.apply(this,arguments).replace(/<a class="btnlike" href="https:\/\/www\.inaturalist\.org\/observations\/upload"[^>]*>Partager sur iNaturalist<\/a>/,'')+sciBox91(o)}}
+{const _c=obsCard74;obsCard74=function(){let h=_c.apply(this,arguments);const T=sciT91;
+  const re=/<p class="small note">Vos observations aident la science[\s\S]*?<\/p>/;const n=(S.obs74||[]).filter(o=>o.kind==='esp'&&sciName91(o)).length;
+  const blk=`<div class="sci91c"><p class="small note">${esc(T('Vos observations aident la science : partagez chaque espèce depuis sa fiche, ou envoyez tout votre carnet d’un coup sur iNaturalist (import CSV, sans les photos).'))}</p>${n?`<div class="chips"><button type="button" data-sci91="csv">⬇ ${esc(T('Exporter mon carnet pour iNaturalist (CSV)'))} · ${n}</button><a class="btnlike" href="https://www.inaturalist.org/observations/import#csv_import" target="_blank" rel="noopener">${esc(T('Page d’import iNaturalist'))}</a></div>`:''}</div>`;
+  return re.test(h)?h.replace(re,blk):h}}
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-sci91]');if(!b||b.tagName==='INPUT')return;const a=b.dataset.sci91,msg=$('#sci91msg'),T=sciT91;
+  if(a==='dl'){const o=(S.obs74||[]).find(x=>x.id===b.dataset.id)||OBS74.last;const ok=o&&await sciDownload91(o);if(msg)msg.textContent=ok?T('Photo téléchargée. Déposez-la maintenant sur la plateforme de votre choix.'):T('Photo indisponible : reprenez-la depuis votre appareil.');if(typeof track55==='function')try{track55('science_photo')}catch(_){}}
+  else if(a==='copy'){const n=b.dataset.n;try{await navigator.clipboard.writeText(n);if(msg)msg.textContent=T('Nom copié')+' : '+n}catch(_){if(msg)msg.textContent=n}}
+  else if(a==='csv'){const c=sciCsv91();if(!c)return;const bl=new Blob([c],{type:'text/csv;charset=utf-8'}),l=document.createElement('a');l.href=URL.createObjectURL(bl);l.download='carnet-plantania-inaturalist.csv';document.body.append(l);l.click();setTimeout(()=>{URL.revokeObjectURL(l.href);l.remove()},4000);SCI91.lastCsv=c}});
+document.addEventListener('change',e=>{const t=e.target;if(t&&t.matches&&t.matches('input[data-sci91="blur"]'))SCI91.blur=t.checked});
+
+/* v91 : « Au jardin aujourd'hui » — icône dans l'en-tête : saison, météo des 7 jours (Open-Meteo), plantation, arrosage, gel,
+   chaleur, vent, tonte et travaux du mois, pour la position du projet (ou celle de l'appareil) */
+const GJ91={data:null,pos:null,t:0,busy:false,err:''};
+function gjT91(s){try{return tr80(s)}catch(e){return s}}
+const GJW91=c=>c==null?['🌱','']:c===0?['☀️','Ensoleillé']:c<=2?['🌤️','Éclaircies']:c===3?['☁️','Couvert']:c<=48?['🌫️','Brouillard']:c<=57?['🌦️','Bruine']:c<=67?['🌧️','Pluie']:c<=77?['🌨️','Neige']:c<=82?['🌦️','Averses']:c<=86?['🌨️','Averses de neige']:['⛈️','Orage'];
+const GJM91=[
+ ['Janvier',['Taillez les fruitiers à pépins (pommiers, poiriers) hors gel.','Plantez arbres et arbustes à racines nues si le sol n’est ni gelé ni détrempé.','Laissez feuilles et tiges sèches : elles abritent les insectes utiles.','Nourrissez les oiseaux par grand froid et gardez un point d’eau dégelé.','Commandez graines et plants pour le printemps.']],
+ ['Février',['Fin de la saison des racines nues : plantez haies et arbres avant la reprise.','Taillez rosiers et arbustes à floraison d’été (buddleia, hortensia paniculé).','Divisez les graminées et vivaces d’été qui ont fait de grosses touffes.','Installez des nichoirs avant le retour des couples.','Préparez les semis sous abri (tomates, poivrons).']],
+ ['Mars',['Évitez de tailler les haies : la nidification commence (jusqu’à fin juillet).','Rabattez les vivaces et graminées sèches laissées pour l’hiver.','Semez les premiers légumes en pleine terre si le sol est ressuyé.','Scarifiez et regarnissez la pelouse si le sol se réchauffe.','Paillez les massifs après une bonne pluie.']],
+ ['Avril',['Plantez vivaces, graminées et arbustes en conteneur.','Semez le gazon ou la prairie fleurie quand le sol dépasse 10 °C.','Protégez les jeunes pousses des limaces (pièges, ramassage le soir).','Attention aux gelées tardives : rentrez ou voilez les plantes sensibles.','Première tonte haute (pas plus d’un tiers de la hauteur).']],
+ ['Mai',['Après les Saints de glace, plantez tomates, courgettes et annuelles.','Laissez une partie de la pelouse non tondue (« mai sans tondeuse »).','Tuteurez les vivaces hautes avant qu’elles ne se couchent.','Arrosez les plantations récentes par temps sec, copieusement et rarement.','Surveillez les pucerons : laissez agir coccinelles et mésanges.']],
+ ['Juin',['Arrosez le soir ou tôt le matin, au pied, pas sur le feuillage.','Paillez pour garder la fraîcheur du sol.','Pincez et taillez les arbustes à floraison de printemps après la floraison.','Récoltez et ressemez des légumes rapides (radis, salades).','Ne taillez pas encore les haies : des oiseaux nichent.']],
+ ['Juillet',['Par forte chaleur, ne plantez pas et ne tondez pas ras.','Gardez l’eau de la mare et des abreuvoirs à niveau.','Supprimez les fleurs fanées pour prolonger la floraison.','Bouturez lavandes, sauges et arbustes (boutures semi-aoûtées).','Récupérez l’eau des orages dans la citerne.']],
+ ['Août',['Taille douce des haies possible à partir de fin juillet, après la nidification.','Semez engrais verts et légumes d’automne.','Arrosez profondément les jeunes arbres en période sèche.','Récoltez les graines des vivaces pour les ressemer.','Préparez les plantations d’automne (commandes, sol).']],
+ ['Septembre',['Excellent mois pour planter vivaces, graminées et arbustes : le sol est chaud et humide.','Semez ou regarnissez la pelouse.','Plantez les bulbes de printemps.','Divisez les vivaces de printemps.','Installez un tas de bois ou de feuilles pour les hérissons.']],
+ ['Octobre',['Plantez arbres, haies et arbustes : c’est la meilleure période.','Laissez les feuilles mortes sous les haies et dans les massifs.','Rentrez les plantes gélives.','Dernière tonte en hauteur quand la pelouse ralentit.','Ne coupez pas les tiges creuses : les abeilles sauvages y hivernent.']],
+ ['Novembre',['Début de la saison des racines nues : plantez haies et fruitiers (Sainte-Catherine).','Paillez épais les massifs et le pied des jeunes arbres.','Nettoyez et rangez les outils, vidangez les tuyaux.','Protégez les pots du gel.','Ne ramassez pas tout : gardez un coin sauvage.']],
+ ['Décembre',['Plantez les racines nues hors périodes de gel.','Taillez les arbres d’ornement à bois dur si nécessaire, hors gel.','Vérifiez les tuteurs et les attaches avant les tempêtes.','Nourrissez les oiseaux et gardez de l’eau dégelée.','Préparez le plan du jardin pour l’an prochain.']]];
+function gjSeason91(d){const m=d.getMonth()+1,day=d.getDate(),k=m*100+day;return k>=320&&k<621?['🌱','Printemps']:k>=621&&k<922?['☀️','Été']:k>=922&&k<1221?['🍂','Automne']:['❄️','Hiver']}
+function gjPos91(){if(S&&S.lat!=null)return{lat:S.lat,lon:S.lon,src:(typeof PLACE!=='undefined'&&PLACE&&PLACE.commune)||'votre terrain'};return GJ91.pos}
+async function gjFetch91(force){const p=gjPos91();if(!p)return null;const key=p.lat.toFixed(2)+','+p.lon.toFixed(2);
+  if(!force&&GJ91.data&&GJ91.key===key&&Date.now()-GJ91.t<3.6e6)return GJ91.data;
+  try{const c=JSON.parse(localStorage.getItem('gj91')||'null');if(!force&&c&&c.key===key&&Date.now()-c.t<3.6e6){GJ91.data=c.d;GJ91.key=key;GJ91.t=c.t;return c.d}}catch(e){}
+  const u=`https://api.open-meteo.com/v1/forecast?latitude=${p.lat.toFixed(4)}&longitude=${p.lon.toFixed(4)}&current=temperature_2m,weather_code,wind_speed_10m&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,precipitation_probability_max,et0_fao_evapotranspiration,wind_gusts_10m_max&hourly=soil_temperature_6cm&past_days=7&forecast_days=7&timezone=auto`;
+  const r=await fetch(u);if(!r.ok)throw new Error('météo indisponible ('+r.status+')');const d=await r.json();GJ91.data=d;GJ91.key=key;GJ91.t=Date.now();try{localStorage.setItem('gj91',JSON.stringify({key,t:GJ91.t,d}))}catch(e){}return d}
+/* analyse : renvoie {today, days, verdicts...} à partir de la réponse Open-Meteo */
+function gjAnalyse91(d,now){now=now||new Date();const D=d.daily||{},t=D.time||[],iso=x=>x.toISOString().slice(0,10);const ld=new Date(now.getTime()-now.getTimezoneOffset()*6e4);
+  let i0=t.indexOf(iso(ld).slice(0,10));if(i0<0)i0=Math.min(7,t.length-1);
+  const sum=(a,i,j)=>(a||[]).slice(Math.max(0,i),Math.max(0,j)).reduce((s,v)=>s+(+v||0),0),mn=(a,i,j)=>Math.min(...(a||[]).slice(i,j).map(v=>v==null?99:+v)),mx=(a,i,j)=>Math.max(...(a||[]).slice(i,j).map(v=>v==null?-99:+v));
+  const rain7=sum(D.precipitation_sum,i0-7,i0),et7=sum(D.et0_fao_evapotranspiration,i0-7,i0),rain3p=sum(D.precipitation_sum,i0-3,i0),rainN3=sum(D.precipitation_sum,i0,i0+3),et3=sum(D.et0_fao_evapotranspiration,i0,i0+3);
+  const tmin3=mn(D.temperature_2m_min,i0,i0+3),tmin7=mn(D.temperature_2m_min,i0,i0+7),tmax3=mx(D.temperature_2m_max,i0,i0+3),gust3=mx(D.wind_gusts_10m_max,i0,i0+3);
+  const H=d.hourly||{},ht=H.time||[],hs=H.soil_temperature_6cm||[];let soil=null;{const today=iso(ld);const v=ht.map((x,i)=>x.startsWith(today)?hs[i]:null).filter(x=>x!=null);if(v.length)soil=v.reduce((a,b)=>a+b,0)/v.length}
+  const m=now.getMonth()+1,frostDay=(D.temperature_2m_min||[]).slice(i0,i0+7).findIndex(v=>v!=null&&v<=0);
+  const plant=[],water=[],warn=[];let pv='ok';
+  if(tmin3<=-2||(soil!=null&&soil<=0)){pv='no';plant.push('Sol gelé ou fortes gelées annoncées : attendez le dégel pour planter.')}
+  else if(tmin3<=0){pv=pv==='no'?'no':'mid';plant.push('Gelées annoncées : plantez seulement des arbres et arbustes rustiques à racines nues ou en motte, pas de plantes gélives.')}
+  if(rain3p>=25||rainN3>=20){pv=pv==='no'?'no':'mid';plant.push(`Sol probablement détrempé (${Math.round(rain3p+rainN3)} mm sur 6 jours) : ne marchez pas sur la terre mouillée, attendez qu’elle se ressuie.`)}
+  if(tmax3>=28){pv='no';plant.push(`Chaleur (jusqu’à ${Math.round(tmax3)} °C) : reportez les plantations, la reprise serait difficile.`)}
+  if(gust3>=60){pv=pv==='no'?'no':'mid';plant.push(`Rafales jusqu’à ${Math.round(gust3)} km/h : tuteurez solidement les arbres plantés.`)}
+  if(pv==='ok')plant.push(m>=11||m<=3?'Bonne fenêtre pour les arbres, haies et arbustes à racines nues : sol frais, pas de gel annoncé.':m>=9&&m<=10?'Excellente période : sol chaud et humide, idéal pour vivaces, arbustes et arbres.':m>=4&&m<=5?'Bonne période pour les plantes en pot, vivaces et annuelles (gardez un œil sur les gelées tardives).':'Plantation possible en pot, à condition d’arroser copieusement ensuite.');
+  if(soil!=null)plant.push(`Température du sol à 6 cm : ${Math.round(soil)} °C${soil>=10?' (les semis de gazon et de légumes lèvent bien)':soil>=6?' (racines actives, semis encore lents)':' (sol froid : semis à éviter)'}.`);
+  const bal=rain7-et7;let wv='no';
+  if(rainN3>=8){water.push(`Pluie annoncée (${Math.round(rainN3)} mm sur 3 jours) : inutile d’arroser.`)}
+  else if(m>=4&&m<=9&&bal<-12){wv='yes';water.push(`Sol qui s’assèche : ${Math.round(rain7)} mm de pluie pour ${Math.round(et7)} mm évaporés cette semaine.`);water.push('Arrosez les plantations de moins de deux ans : copieusement, au pied, le soir ou tôt le matin, une fois par semaine plutôt qu’un peu chaque jour.')}
+  else if(m>=4&&m<=9&&bal<-4&&rainN3<3){wv='maybe';water.push(`Un peu sec (${Math.round(rain7)} mm de pluie, ${Math.round(et7)} mm évaporés) : arrosez seulement les jeunes plants, les pots et le potager.`)}
+  else water.push(m>=10||m<=3?'Pas d’arrosage nécessaire en pleine terre en cette saison (sauf pots abrités de la pluie).':`Réserve en eau correcte (${Math.round(rain7)} mm de pluie cette semaine) : pas d’arrosage au jardin.`);
+  if(frostDay>=0){const dd=new Date(t[i0+frostDay]+'T12:00');warn.push(`Gel annoncé ${frostDay===0?'aujourd’hui':frostDay===1?'demain':'le '+dd.toLocaleDateString('fr-BE',{weekday:'long',day:'numeric'})} (${Math.round((D.temperature_2m_min||[])[i0+frostDay])} °C) : rentrez ou voilez les plantes sensibles, protégez les pots.`)}
+  else if(tmin7<=2&&m>=3&&m<=5)warn.push('Gelée blanche possible au ras du sol : voilez les semis et les jeunes plants la nuit.');
+  if(tmax3>=30)warn.push('Fortes chaleurs : arrosez tôt le matin, paillez, ne tondez pas et laissez de l’eau pour la faune.');
+  if(gust3>=70)warn.push('Coup de vent : rentrez les pots légers, vérifiez les tuteurs, n’élaguez pas et ne traitez pas.');
+  let mow=null;if(m>=3&&m<=11){if(soil!=null&&soil<8)mow='La pelouse pousse à peine (sol froid) : pas besoin de tondre.';else if((D.precipitation_sum||[])[i0]>=2)mow='Herbe mouillée aujourd’hui : attendez qu’elle sèche avant de tondre.';else mow='Tonte possible : coupez haut (6 à 8 cm) et laissez une bande fleurie non tondue.'}
+  const cur=d.current||{};return{i0,t,D,cur,soil,rain7,et7,rainN3,pv,wv,plant,water,warn,mow,m}}
+function gjDays91(A){const D=A.D;let h='';for(let k=0;k<7;k++){const i=A.i0+k;if(i>=A.t.length)break;const dd=new Date(A.t[i]+'T12:00'),w=GJW91(D.weather_code[i]);
+  h+=`<li><b>${k===0?esc(gjT91('Auj.')):esc(dd.toLocaleDateString((typeof LANG!=='undefined'&&LANG!=='fr'?LANG:'fr')+'-BE',{weekday:'short'}))}</b><span aria-hidden="true">${w[0]}</span><span>${Math.round(D.temperature_2m_max[i])}° / ${Math.round(D.temperature_2m_min[i])}°</span><small>${(+D.precipitation_sum[i]||0).toFixed((+D.precipitation_sum[i]||0)<10?1:0)} mm</small></li>`}return `<ul class="gj91d" aria-label="${esc(gjT91('Prévisions sur 7 jours'))}">${h}</ul>`}
+function gjHtml91(){const T=gjT91,p=gjPos91(),now=new Date(),se=gjSeason91(now),mo=GJM91[now.getMonth()];
+  let body='';
+  if(!p)body=`<p>${esc(T('Pour des conseils adaptés à la météo, indiquez où se trouve votre jardin.'))}</p><div class="chips"><button type="button" class="pri" data-gj91="geo">📍 ${esc(T('Utiliser ma position'))}</button><button type="button" data-gj91="search">${esc(T('Chercher une adresse'))}</button></div>`;
+  else if(GJ91.busy)body=`<p class="small">${esc(T('Chargement des prévisions…'))}</p>`;
+  else if(GJ91.err||!GJ91.data)body=`<p class="koo">${esc(T('Prévisions indisponibles pour le moment.'))}</p><div class="chips"><button type="button" data-gj91="retry">${esc(T('Réessayer'))}</button></div>`;
+  else{const A=gjAnalyse91(GJ91.data,now),w=GJW91(A.cur.weather_code),PV={ok:['✅','Bon moment pour planter'],mid:['⚠️','Planter avec précautions'],no:['⛔','Pas aujourd’hui pour planter']}[A.pv],WV={yes:['💧','Arrosez'],maybe:['💧','Arrosage léger'],no:['🌧️','Pas besoin d’arroser']}[A.wv];
+    body=`<p class="gj91now"><span class="gj91big" aria-hidden="true">${w[0]}</span><b>${Math.round(A.cur.temperature_2m)} °C</b> · ${esc(T(w[1]))}<small> · ${esc(p.src)}</small></p>${gjDays91(A)}
+     ${A.warn.length?`<div class="gj91w" role="alert">${A.warn.map(x=>`<p>⚠️ ${esc(x)}</p>`).join('')}</div>`:''}
+     <div class="gj91g"><section class="gj91c gj91-${A.pv}"><h4>${PV[0]} ${esc(T(PV[1]))}</h4>${A.plant.map(x=>`<p>${esc(x)}</p>`).join('')}</section>
+     <section class="gj91c gj91-w${A.wv}"><h4>${WV[0]} ${esc(T(WV[1]))}</h4>${A.water.map(x=>`<p>${esc(x)}</p>`).join('')}</section>
+     ${A.mow?`<section class="gj91c"><h4>🌿 ${esc(T('Pelouse'))}</h4><p>${esc(A.mow)}</p></section>`:''}</div>`}
+  return `<div class="gj91h"><div><p class="r42k">${se[0]} ${esc(T(se[1]))} · ${esc(T(mo[0]))}</p><h3 id="gj91T">${esc(T('Au jardin aujourd’hui'))}</h3></div><button type="button" class="x" data-gj91="x" aria-label="${esc(T('Fermer'))}">×</button></div>
+   ${body}
+   <h4 class="gj91m">${esc(T('À faire en'))} ${esc(T(mo[0]).toLowerCase())}</h4><ul class="gj91l">${mo[1].map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+   <div class="chips">${typeof projStarted==='function'&&projStarted()?`<button type="button" data-gj91="entr">${esc(T('Entretien de mon projet'))}</button>`:''}${p&&GJ91.data?`<button type="button" data-gj91="retry">${esc(T('Actualiser'))}</button>`:''}</div>
+   <p class="small note">${esc(T('Prévisions Open-Meteo, mises à jour toutes les heures. Conseils généraux pour un climat tempéré : adaptez-les à vos plantes et à votre sol.'))}</p>`}
+function gjRender91(){const d=$('#gj91Dlg');if(d&&d.open)d.innerHTML=gjHtml91();gjIcon91()}
+function gjIcon91(){const b=$('#gj91');if(!b)return;let ic=gjSeason91(new Date())[0],tx='';
+  if(GJ91.data&&gjPos91()){try{const A=gjAnalyse91(GJ91.data);ic=GJW91(A.cur.weather_code)[0];tx=Math.round(A.cur.temperature_2m)+'°';b.classList.toggle('gj91alert',A.warn.length>0)}catch(e){}}
+  b.innerHTML=`<span aria-hidden="true">${ic}</span>${tx?`<span class="gj91t">${tx}</span>`:''}`}
+async function gjLoad91(force){if(!gjPos91())return gjRender91();GJ91.busy=true;GJ91.err='';gjRender91();try{await gjFetch91(force)}catch(e){GJ91.err=e.message||String(e)}GJ91.busy=false;gjRender91()}
+function gjOpen91(){let d=$('#gj91Dlg');if(!d){document.body.insertAdjacentHTML('beforeend','<dialog class="dlg gj91" id="gj91Dlg" aria-labelledby="gj91T"></dialog>');d=$('#gj91Dlg');d.addEventListener('click',e=>{if(e.target===d)d.close()})}
+  d.innerHTML=gjHtml91();if(d.showModal&&!d.open)d.showModal();else d.setAttribute('open','');if(typeof track55==='function')try{track55('jardin_aujourdhui')}catch(e){}gjLoad91(false)}
+document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('#gj91,[data-gj91]');if(!t)return;
+  if(t.id==='gj91'){gjOpen91();return}const a=t.dataset.gj91,d=$('#gj91Dlg');
+  if(a==='x'&&d)d.close();
+  else if(a==='retry')gjLoad91(true);
+  else if(a==='entr'){if(d)d.close();try{showTab('entretien',true)}catch(err){}}
+  else if(a==='search'){if(d)d.close();const q=$('#q');if(q){q.scrollIntoView({block:'center'});q.focus()}}
+  else if(a==='geo'){if(!navigator.geolocation){GJ91.err='géolocalisation indisponible';return gjRender91()}GJ91.busy=true;gjRender91();
+    navigator.geolocation.getCurrentPosition(p=>{GJ91.pos={lat:p.coords.latitude,lon:p.coords.longitude,src:gjT91('votre position')};GJ91.busy=false;gjLoad91(true)},()=>{GJ91.busy=false;GJ91.err='position refusée';gjRender91()},{timeout:10000,maximumAge:6e5})}});
+{const mb=$('#menuBtn');if(mb&&!$('#gj91'))mb.insertAdjacentHTML('beforebegin',`<button type="button" id="gj91" class="gj91b" aria-haspopup="dialog" title="${esc(gjT91('Au jardin aujourd’hui : météo, plantation, arrosage'))}" aria-label="${esc(gjT91('Au jardin aujourd’hui : météo, plantation, arrosage'))}"></button>`);gjIcon91()}
+/* l'icône se met à jour quand le terrain change, sans appel réseau tant qu'on ne l'ouvre pas une première fois */
+setInterval(()=>{try{const p=gjPos91();if(p&&GJ91.data&&GJ91.key!==p.lat.toFixed(2)+','+p.lon.toFixed(2)){GJ91.data=null;gjIcon91()}}catch(e){}},5000);
+setTimeout(()=>{try{if(gjPos91())gjFetch91(false).then(gjIcon91).catch(()=>{})}catch(e){}},4000);
+
+/* v91 : monétisation préparée — liens partenaires par pays et lien « Soutenir ». Tout est désactivé tant
+   qu'aucun identifiant n'est renseigné ci-dessous : le site reste identique pour les visiteurs.
+   Mode d'emploi : docs « Plantania — monétisation » (programmes, inscription, mentions légales).
+   Modèle d'URL : {q} = recherche (ex. « pépinière »). Pour Awin, construire le lien avec awin91(idAnnonceur, urlDeRecherche). */
+const AFF91={
+  awin:'',                                   // identifiant éditeur Awin (awinaffid), après acceptation
+  byCountry:{                                // modèles par pays et par catégorie (mêmes clés que PARTNERS.shops)
+    be:{plantes:'',indigenes:'',fournitures:'',materiaux:'',outillage:'',location:'',eau:''},
+    fr:{plantes:'',indigenes:'',fournitures:'',materiaux:'',outillage:'',location:'',eau:''},
+    nl:{plantes:'',indigenes:'',fournitures:'',materiaux:'',outillage:'',location:'',eau:''},
+    lu:{plantes:'',indigenes:'',fournitures:'',materiaux:'',outillage:'',location:'',eau:''}},
+  support:''                                 // lien « Soutenir Plantania » (page de don), vide = masqué
+};
+/* lien profond Awin : https://www.awin1.com/cread.php?awinmid=<annonceur>&awinaffid=<éditeur>&ued=<url> */
+function awin91(mid,url){return AFF91.awin&&mid?`https://www.awin1.com/cread.php?awinmid=${encodeURIComponent(mid)}&awinaffid=${encodeURIComponent(AFF91.awin)}&ued=${encodeURIComponent(url)}`:url}
+function affTpl91(cat){const c=(typeof ctry74==='function'&&ctry74())||'be';return((AFF91.byCountry[c]||{})[cat])||''}
+function affOn91(){return Object.values(AFF91.byCountry).some(o=>Object.values(o).some(Boolean))||Object.values(PARTNERS.shops).some(Boolean)}
+{const BASE91={...PARTNERS.shops},_sl=shopLink;shopLink=function(cat,q){const t=affTpl91(cat);PARTNERS.shops[cat]=t||BASE91[cat]||'';if(t&&t.includes('%7Bq%7D'))return t.replace(/%7Bq%7D/g,encodeURIComponent(encodeURIComponent(q||SHOPQ[cat]||'')));return _sl.apply(this,arguments)}}
+/* rel="sponsored" et mention « lien partenaire » sur tout lien partenaire, quel que soit l'endroit où il est affiché */
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href]');if(!a)return;const h=a.getAttribute('href')||'';
+  if(/awin1\.com\/cread|partner\.bol\.com|tradetracker|daisycon|ds1\.nl|kwanko|amzn\.to|tag=/.test(h)){a.rel='sponsored noopener';if(typeof track55==='function')try{track55('lien_partenaire')}catch(_){}}},true);
+{const f=document.querySelector('footer, .foot, #foot');if(f&&AFF91.support&&!document.getElementById('sup91'))f.insertAdjacentHTML('beforeend',`<p class="small" id="sup91"><a href="${esc(AFF91.support)}" target="_blank" rel="noopener">${esc(tr80('Soutenir Plantania'))}</a></p>`)}
 
 /* ---------- Démarrage ---------- */
 if(window.__noMap){
